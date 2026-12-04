@@ -1,0 +1,1318 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livro de Estudos · PSS Ministério da Saúde 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@500&display=swap">
+<script>
+/* aplica o tema salvo antes de pintar a página */
+try{const t=localStorage.getItem("livroms-tema");if(t)document.documentElement.dataset.theme=t}catch(e){}
+</script>
+<style>
+/* ================= tokens ================= */
+:root{
+  color-scheme:light;
+  --navy:#10264B; --primary:#2458D3; --primary-ink:#FFFFFF; --sel:#E8F0FF;
+  --bg:#F4F7FB; --surface:#FFFFFF; --ink:#243653; --muted:#617494; --line:#DCE5F2; --track:#E3EAF5;
+  --info-bg:#EDF3FF; --info:#2458D3;
+  --warn-bg:#FFF0F0; --warn:#C62828;
+  --ok-bg:#EAF6EF; --ok:#2C7A4B;
+  --tip-bg:#FFF6E5; --tip:#8A5A00;
+  --soft:#F1F5FB;
+  --pri-alta:#D93025; --pri-media:#E59A00; --pri-baixa:#AEBBD0;
+  --side:364px; --top:72px; --tabs:46px; --bottom:70px;
+  --sans:"Inter","Segoe UI",system-ui,sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",Consolas,ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --navy:#E7EEFB; --primary:#7FA4FF; --primary-ink:#0B1426; --sel:#1C2B4D;
+    --bg:#0D1424; --surface:#141D31; --ink:#D3DDF0; --muted:#94A3BF; --line:#25324D; --track:#25324D;
+    --info-bg:#18264A; --info:#8FB0FF;
+    --warn-bg:#3A1C22; --warn:#FF8A80;
+    --ok-bg:#15302A; --ok:#6FD39A;
+    --tip-bg:#33291A; --tip:#F2C46B;
+    --soft:#1A2540;
+    --pri-alta:#FF7A70; --pri-media:#F2C46B; --pri-baixa:#4A5B7C;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --navy:#E7EEFB; --primary:#7FA4FF; --primary-ink:#0B1426; --sel:#1C2B4D;
+  --bg:#0D1424; --surface:#141D31; --ink:#D3DDF0; --muted:#94A3BF; --line:#25324D; --track:#25324D;
+  --info-bg:#18264A; --info:#8FB0FF;
+  --warn-bg:#3A1C22; --warn:#FF8A80;
+  --ok-bg:#15302A; --ok:#6FD39A;
+  --tip-bg:#33291A; --tip:#F2C46B;
+  --soft:#1A2540;
+  --pri-alta:#FF7A70; --pri-media:#F2C46B; --pri-baixa:#4A5B7C;
+}
+
+/* ================= base ================= */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);overflow:hidden}
+a{color:var(--primary)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+svg{display:block;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+::-webkit-scrollbar-track{background:transparent}
+
+.app{height:100%;display:grid;grid-template-rows:var(--top) var(--tabs) minmax(0,1fr);grid-template-columns:var(--side) minmax(0,1fr);transition:grid-template-columns .2s}
+.app.recolhido{--side:0px}
+
+/* ================= barra superior ================= */
+.topbar{grid-column:1/-1;display:grid;grid-template-columns:minmax(max-content,var(--side)) minmax(0,1fr) auto;align-items:center;background:var(--surface);border-bottom:1px solid var(--line);transition:grid-template-columns .2s}
+.brand{display:flex;align-items:center;gap:12px;padding:0 22px;height:100%;border-right:1px solid var(--line);text-decoration:none}
+.brand-ico{width:40px;height:40px;border-radius:10px;background:var(--sel);color:var(--primary);display:grid;place-items:center}
+.brand strong{display:block;color:var(--navy);font-weight:700;font-size:16px;line-height:1.2}
+.brand small{display:block;color:var(--muted);font-size:13px}
+.crumbs{min-width:0;padding:0 28px}
+.crumbs ol{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden}
+.crumbs li{display:flex;align-items:center;gap:6px;min-width:0}
+.crumbs li+li::before{content:"›";color:var(--muted);opacity:.7}
+.crumbs li:last-child{overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-weight:500}
+.tools{grid-column:3;display:flex;gap:4px;padding:0 18px}
+.icon-btn{width:42px;height:42px;border:0;background:transparent;border-radius:10px;display:grid;place-items:center;color:var(--navy);cursor:pointer;transition:background .15s}
+.icon-btn:hover{background:var(--sel)}
+
+/* ================= estante (abas dos livros) ================= */
+.shelf{grid-column:1/-1;grid-row:2;display:flex;align-items:stretch;gap:4px;padding:0 18px;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.shelf::-webkit-scrollbar{display:none}
+.tab{display:flex;align-items:center;gap:8px;padding:0 14px;white-space:nowrap;text-decoration:none;color:var(--muted);font:600 14px var(--sans);border-bottom:3px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s}
+.tab:hover{color:var(--navy)}
+.tab.on{color:var(--primary);border-bottom-color:var(--primary)}
+.tab .tab-ico{font-size:17px;line-height:1}
+
+/* ================= menu lateral ================= */
+.side{grid-row:3;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.side-scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:22px 16px 18px}
+.side-lbl{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:0 10px;margin:0 0 10px}
+.side hr{border:0;border-top:1px solid var(--line);margin:18px 6px}
+.lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.item-row{display:flex;align-items:stretch;border-radius:8px;border-left:4px solid transparent;transition:background .15s}
+.item-row:hover{background:var(--soft)}
+.item.on>.item-row{background:var(--sel);border-left-color:var(--primary)}
+.item-link{flex:1;min-width:0;display:grid;grid-template-columns:2.2em 1fr;gap:4px;padding:9px 6px 9px 8px;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.4;font-weight:500}
+.item-link .num{font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.item.on .item-link,.item.on .item-link .num{color:var(--primary)}
+.item-tog{width:34px;border:0;background:transparent;border-radius:6px;color:var(--muted);cursor:pointer;display:grid;place-items:center}
+.item-tog svg{transition:transform .2s}
+.item.aberto>.item-row .item-tog svg{transform:rotate(90deg)}
+.item.on .item-tog{color:var(--primary)}
+.subs{list-style:none;margin:4px 0 8px 22px;padding:0 0 0 12px;border-left:1px solid var(--line);display:none;flex-direction:column;gap:1px}
+.item.aberto>.subs{display:flex}
+.sub{position:relative;display:grid;grid-template-columns:2.6em 1fr;gap:2px;padding:6px 10px;border-radius:7px;text-decoration:none;color:var(--muted);font-size:13.5px;line-height:1.4}
+.sub:hover{background:var(--soft);color:var(--ink)}
+.sub.on{background:var(--sel);color:var(--primary);font-weight:600}
+.sub.on::before{content:"";position:absolute;left:-16px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--primary)}
+.sub .num{font-variant-numeric:tabular-nums}
+.lista.leve .item-link{font-size:13.5px;font-weight:400}
+/* prioridade de estudo (frontmatter "prioridade: alta|media|baixa") */
+.item.pri-alta>.item-row{border-left-color:var(--pri-alta)}
+.item.pri-media>.item-row{border-left-color:var(--pri-media)}
+.item.pri-baixa>.item-row{border-left-color:var(--pri-baixa)}
+.item.pri-baixa>.item-row .item-link{color:var(--muted)}
+.item.on.pri-baixa>.item-row .item-link{color:var(--primary)}
+.pri-leg{display:flex;flex-wrap:wrap;gap:6px 14px;padding:0 10px;margin:-2px 0 12px;font-size:12px;color:var(--muted)}
+.pri-leg span{display:inline-flex;align-items:center;gap:6px}
+.pri-leg i{width:4px;height:14px;border-radius:2px;display:inline-block}
+.lista.leve{border-left:1px solid var(--line);margin-left:10px;padding-left:4px}
+
+.side-prog{border-top:1px solid var(--line);padding:14px 22px 16px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 12px;font-size:13px;color:var(--ink)}
+.side-prog .ring{grid-row:1/3;color:var(--primary)}
+.side-prog .pct{font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums}
+.bar{grid-column:2/4;height:6px;background:var(--track);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--primary);border-radius:99px;transition:width .2s}
+
+/* ================= área de leitura ================= */
+.col{grid-row:3;display:flex;flex-direction:column;min-height:0;min-width:0}
+.reader{flex:1;overflow-y:auto;overflow-x:hidden;padding:22px 24px;scroll-behavior:smooth}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;min-height:100%}
+.inner{max-width:1000px;margin:0 auto;padding:24px clamp(18px,5vw,72px) 64px}
+
+/* cabeçalho do capítulo */
+.chip{display:inline-block;background:var(--sel);color:var(--primary);font:700 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.meta{margin-top:14px;font-size:11.5px;font-weight:500;letter-spacing:1px;line-height:1.6;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3,h4{font-family:var(--sans);color:var(--navy);text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.2vw,54px);font-weight:800;line-height:1.1;letter-spacing:-.034em;margin:12px 0 14px}
+.lead{font-size:17.5px;line-height:1.5;color:var(--muted);max-width:68ch;margin:0 0 20px}
+.lead a{font-weight:500}
+.fonte{font-size:13.5px;color:var(--muted);word-break:break-all;margin:-8px 0 20px}
+.sep{border:0;border-top:1px solid var(--line);margin:0 0 8px}
+
+/* seções */
+section{margin-top:44px;scroll-margin-top:16px}
+section>h2{display:flex;align-items:center;gap:16px;font-size:clamp(24px,2.6vw,31px);font-weight:750;line-height:1.2;letter-spacing:-.02em;margin:18px 0 12px}
+section>h2 .n{flex:none;background:var(--sel);color:var(--primary);font-size:clamp(16px,1.8vw,21px);font-weight:700;letter-spacing:0;padding:3px 10px;border-radius:7px;font-variant-numeric:tabular-nums}
+h3{font-size:clamp(19px,2vw,23px);font-weight:700;line-height:1.3;margin:30px 0 8px}
+h4{font-size:17px;font-weight:700;margin:24px 0 6px}
+
+/* texto do livro */
+.inner p,.inner li{font-family:var(--serif)}
+.inner p{font-size:17.5px;line-height:1.72;margin:12px 0;max-width:72ch}
+.inner p>strong:only-child{font-family:var(--sans);font-size:18px;font-weight:700;color:var(--navy);display:inline-block;margin-top:6px}
+.inner ul,.inner ol{padding-left:30px;margin:10px 0 14px;max-width:72ch}
+.inner li{font-size:16.5px;line-height:1.55;margin:6px 0}
+.inner ul>li::marker{color:var(--primary);font-size:1.1em}
+.inner ol>li::marker{color:var(--primary);font-family:var(--sans);font-weight:700;font-size:.92em}
+strong{font-weight:600;color:var(--navy)}
+code{font-family:var(--mono);font-size:.84em;background:var(--soft);padding:2px 6px;border-radius:5px}
+pre{background:var(--soft);padding:14px 16px;border-radius:9px;overflow-x:auto;max-width:100%}
+pre code{background:none;padding:0}
+sup.ref a{font:600 11px var(--sans);text-decoration:none;padding:0 2px}
+sup.ref a:hover{text-decoration:underline}
+small.nota{font:13px/1.4 var(--sans);color:var(--muted)}
+blockquote{margin:20px 0;padding:4px 20px;border-left:3px solid var(--line);color:var(--muted)}
+
+/* caixas didáticas */
+.box{display:flex;gap:18px;align-items:flex-start;border-radius:10px;padding:18px 20px;margin:16px 0 8px;max-width:72ch}
+.box+.box{margin-top:8px}
+.box .ico{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+.box .bx{min-width:0;flex:1;padding-top:1px}
+.box .t{display:block;font:700 15px/1.3 var(--sans);margin-bottom:4px}
+.box p,.box li{font-size:15.5px;line-height:1.6}
+.box p{margin:4px 0}
+.box ul,.box ol{margin:4px 0;padding-left:22px}
+.box .tw{margin:10px 0}
+.box-cai{background:var(--info-bg)} .box-cai .ico{background:var(--info)} .box-cai .t{color:var(--info)}
+.box-pegadinha{background:var(--warn-bg)} .box-pegadinha .ico{background:var(--warn)} .box-pegadinha .t{color:var(--warn)}
+.box-aviso{background:var(--warn-bg)} .box-aviso .ico{background:var(--warn)} .box-aviso .t{color:var(--warn)}
+.box-simples{background:var(--ok-bg)} .box-simples .ico{background:var(--ok)} .box-simples .t{color:var(--ok)}
+.box-dica{background:var(--tip-bg)} .box-dica .ico{background:var(--tip)} .box-dica .t{color:var(--tip)}
+.box-exemplo{background:var(--soft)} .box-exemplo .ico{background:var(--muted)} .box-exemplo .t{color:var(--muted)}
+.box-texto{background:transparent;border:1px solid var(--line)} .box-texto .ico{background:var(--muted)} .box-texto .t{color:var(--muted)}
+.box-texto p{font-size:17px;text-indent:1.5em}
+:root[data-theme="dark"] .box .ico{color:var(--surface)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .box .ico{color:var(--surface)}}
+
+/* tabelas */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font:14.5px/1.5 var(--sans);min-width:520px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+td:first-child{font-weight:600;color:var(--navy)}
+
+/* seções especiais */
+section.colunas ul{columns:2 280px;column-gap:36px}
+section.colunas li{break-inside:avoid}
+section.referencias ol{max-width:none}
+section.referencias li{font:14px/1.55 var(--sans);margin:8px 0;scroll-margin-top:20px}
+section.referencias li.flash{background:var(--sel);border-radius:4px}
+
+/* selos de prioridade */
+.selo{display:inline-block;flex:none;font:700 11px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;padding:5px 9px;border-radius:99px;vertical-align:middle;white-space:nowrap}
+section>h2 .selo{margin-left:auto}
+h3 .selo,h4 .selo{margin-left:8px;font-size:10.5px;padding:4px 8px}
+.selo-cai{background:var(--ok-bg);color:var(--ok)}
+.selo-pouco{background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+.sub-star{color:var(--ok);font-size:11px}
+
+/* questões */
+.q{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0;max-width:72ch}
+.q .qn{font:700 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--primary)}
+.q .enun{margin:6px 0 12px}
+.q .enun p{font-size:17px}
+.q .alts{display:flex;flex-direction:column;gap:6px}
+.q button.alt{all:unset;box-sizing:border-box;display:grid;grid-template-columns:28px 1fr;gap:8px;padding:9px 12px;border-radius:9px;border:1px solid var(--line);cursor:pointer;font:16px/1.45 var(--serif);transition:border-color .15s,background .15s}
+.q button.alt b{font:700 14px/1.6 var(--sans);color:var(--muted)}
+.q button.alt:hover{border-color:var(--primary);background:var(--soft)}
+.q button.alt:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.q button.alt.certa{background:var(--ok-bg);border-color:var(--ok)}
+.q button.alt.certa b{color:var(--ok)}
+.q button.alt.errada{background:var(--warn-bg);border-color:var(--warn)}
+.q button.alt.errada b{color:var(--warn)}
+.q .ans{background:var(--ok-bg);border-radius:9px;padding:10px 14px;margin-top:12px;font:14.5px/1.55 var(--sans)}
+.q .ans b{color:var(--ok)}
+.q .ans.ruim{background:var(--warn-bg)}
+.q .ans.ruim b{color:var(--warn)}
+
+/* checklist do edital */
+.inner ul.tasks{list-style:none;padding-left:0}
+.inner li.task{display:flex;gap:12px;align-items:flex-start;padding:7px 10px;margin:2px 0;border-radius:8px;font-family:var(--sans);font-size:15px;line-height:1.5}
+.inner li.task:hover{background:var(--soft)}
+.inner li.task input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--primary);cursor:pointer}
+.inner li.task.feito{color:var(--muted)}
+.inner li.task.feito>input+*{text-decoration:line-through}
+.inner li.task a{font-weight:600;white-space:nowrap}
+.sec-prog{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;font-size:13px;color:var(--muted);margin:-4px 0 14px;max-width:72ch}
+.sec-prog b{color:var(--primary);font-variant-numeric:tabular-nums}
+.sec-prog .bar,.edital-geral .bar{grid-column:auto;height:6px}
+.edital-geral{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:18px 0;max-width:72ch;display:flex;flex-direction:column;gap:10px}
+.eg-topo{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.eg-topo>div:first-child{display:flex;align-items:baseline;gap:10px;color:var(--muted);font-size:14px}
+.eg-num{font-size:30px;font-weight:800;color:var(--primary);font-variant-numeric:tabular-nums}
+.edital-geral .bar.grande{height:10px}
+.eg-linha{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 3.2em;align-items:center;gap:12px;font-size:13.5px}
+.eg-linha a{text-decoration:none;color:var(--ink);font-weight:500}
+.eg-linha span{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.eg-nota{font-family:var(--sans)!important;font-size:12.5px!important;color:var(--muted);margin:4px 0 0!important}
+.contagem{font-weight:700;color:var(--primary)}
+
+/* flashcards */
+.inner ul.fcs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;max-width:none;margin:14px 0}
+.inner ul.fcs>li{margin:0;font-family:var(--sans)}
+.fc{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;width:100%;height:100%;min-height:118px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer;transition:border-color .15s,background .15s}
+.fc:hover{border-color:var(--primary)}
+.fc:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.fc-f{font:600 15px/1.45 var(--sans);color:var(--navy)}
+.fc-dica{margin-top:auto;font-size:12px;color:var(--muted)}
+.fc-v{display:none;font:15px/1.5 var(--sans);color:var(--ink);padding-top:10px;border-top:1px dashed var(--line);margin-top:auto}
+.fc.virado{background:var(--sel);border-color:var(--primary)}
+.fc.virado .fc-dica{display:none}
+.fc.virado .fc-v{display:block}
+.anki-box{padding:20px 22px;gap:12px;max-width:600px;font-size:15px}
+.anki-box p{margin:0;color:var(--ink)}
+.anki-cab{display:flex;align-items:center;justify-content:space-between}
+.anki-cab h2{font-size:20px}
+.anki-btns{display:flex;flex-wrap:wrap;gap:10px}
+.anki-btns .btn{cursor:pointer;font-size:14px}
+.anki-btns .btn[hidden]{display:none}
+.anki-passos{margin:4px 0 0;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.55}
+.anki-passos li{margin:4px 0}
+
+/* progresso do aluno */
+.q-hist{font:12.5px/1.4 var(--sans);color:var(--muted);margin-top:4px}
+.q-hist .ok{color:var(--ok);font-weight:600}.q-hist .no{color:var(--warn);font-weight:600}
+.q-refazer{margin-left:6px;border:1px solid var(--line);background:var(--surface);color:var(--primary);border-radius:6px;padding:2px 10px;font:600 12.5px var(--sans);cursor:pointer}
+.concluir{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:40px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--soft);max-width:72ch}
+.concluir b{display:block;color:var(--navy);font:700 15px var(--sans)}
+.concluir span{font:13.5px var(--sans);color:var(--muted)}
+.concluir .btn{cursor:pointer}
+.ok-mark{color:var(--ok);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px;margin:22px 0 8px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.kpi b{font:800 28px/1.1 var(--sans);color:var(--primary);font-variant-numeric:tabular-nums}
+.kpi span{font:12.5px/1.4 var(--sans);color:var(--muted)}
+.kpi.alerta b{color:var(--warn)}
+.nota-p{font-family:var(--sans)!important;font-size:14px!important;color:var(--muted);line-height:1.55!important}
+.cal-box{max-width:460px}
+.cal-cab,.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-cab span{font:700 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;padding-bottom:4px}
+.dia{all:unset;box-sizing:border-box;aspect-ratio:1;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:12px var(--sans);border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+button.dia{cursor:pointer}button.dia:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.dia b{font-size:13px}.dia i{font-style:normal;font-size:9.5px;opacity:.85}
+.dia.vazio{border:0;background:transparent}
+.dia.futuro{color:var(--muted);border-style:dashed}
+.dia.folga{background:var(--soft);color:var(--muted);border-color:transparent}
+.dia.feito{background:#BFE5CD;border-color:#7CC79A;color:#0F3D24}
+.dia.feito.n2{background:#7CC79A}.dia.feito.n3{background:#3E9E64;color:#fff}
+.dia.falta{background:var(--warn-bg);border-color:var(--warn);color:var(--warn)}
+.dia.prova{background:var(--primary);color:var(--primary-ink);border-color:var(--primary)}
+.dia.eh-hoje{box-shadow:0 0 0 2px var(--primary)}
+.sync-box{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.sync-box input{flex:1;min-width:200px;height:40px;border:1px solid var(--line);border-radius:9px;padding:0 12px;font:14px var(--sans);background:var(--surface);color:var(--ink)}
+.sync-box .btn,.anki-btns label.btn{cursor:pointer}
+#syncStatus{font:13px var(--sans);color:var(--muted)}
+.eg-linha .nm{font-weight:500}
+
+/* ================= livro de Inglês ================= */
+.box-macete{background:var(--tip-bg)} .box-macete .ico{background:var(--tip)} .box-macete .t{color:var(--tip)}
+.box-erro{background:var(--warn-bg)} .box-erro .ico{background:var(--warn)} .box-erro .t{color:var(--warn)}
+.som{all:unset;box-sizing:border-box;flex:none;width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;color:var(--primary);background:var(--sel);cursor:pointer;vertical-align:middle;transition:filter .15s}
+.som:hover{filter:brightness(.95)}
+.som:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.som.falando{background:var(--primary);color:var(--primary-ink)}
+.sem-voz .som,.sem-voz .ouvir,.sem-voz .dlg-play,.sem-voz .voz{display:none!important}
+.voz{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:13px var(--sans);color:var(--muted);margin:0 0 18px}
+.voz button{all:unset;cursor:pointer;padding:5px 12px;border-radius:99px;border:1px solid var(--line);font:600 12.5px var(--sans);color:var(--ink)}
+.voz button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+/* cartões de palavra */
+.pals{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:18px 0}
+.pal{display:grid;grid-template-columns:64px 1fr;gap:4px 14px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-family:var(--sans)}
+.pal-emo{font-size:44px;line-height:1.1;text-align:center;grid-row:span 2}
+.pal-w{display:flex;align-items:center;gap:10px;font:800 22px/1.2 var(--sans);color:var(--navy);letter-spacing:-.01em}
+.pal-ipa{font:14px var(--sans);color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.rank{font:700 11px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--ok);background:var(--ok-bg);padding:3px 8px;border-radius:99px}
+.pal-def{grid-column:1/-1;margin:8px 0 2px!important;font:15.5px/1.5 var(--sans)!important;color:var(--ink);max-width:none!important}
+.pal-ex{grid-column:1/-1;list-style:none;margin:2px 0 0!important;padding:0!important;display:flex;flex-direction:column;gap:4px}
+.inner .pal-ex li{display:flex;align-items:center;gap:8px;margin:0;font:italic 15px/1.45 var(--serif);color:var(--muted)}
+.pal-ex .som{width:26px;height:26px}
+.pal-onde{grid-column:1/-1;font:12px var(--sans);margin-top:4px}
+/* diálogo */
+.dlg{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;max-width:72ch;display:flex;flex-direction:column;gap:10px;background:var(--soft)}
+.dlg-play{all:unset;align-self:flex-start;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;background:var(--primary);color:var(--primary-ink);font:600 13.5px var(--sans)}
+.fala{display:flex;gap:10px;align-items:flex-end;max-width:88%}
+.fala.dir{align-self:flex-end;flex-direction:row-reverse}
+.fala .quem{font:700 12px var(--sans);color:var(--muted);margin-bottom:2px}
+.fala.dir .quem{text-align:right}
+.balao{background:var(--surface);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:9px 14px;font:16.5px/1.45 var(--serif);color:var(--ink)}
+.fala.dir .balao{border-radius:14px 14px 4px 14px;background:var(--sel)}
+.fala.ativa .balao{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary)}
+/* atividades */
+.q .ouvir{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:99px;background:var(--primary);color:var(--primary-ink);font:600 14px var(--sans);margin:4px 0}
+.atv{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0;max-width:72ch}
+.atv .qn{font:700 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--primary)}
+.atv .instr{font:14px var(--sans);color:var(--muted);margin:4px 0 10px}
+.cmp{list-style:none;margin:0!important;padding:0!important;display:flex;flex-direction:column;gap:12px}
+.inner .cmp>li{margin:0;font:17px/1.9 var(--serif)}
+.cmp input{font:600 16px var(--sans);color:var(--navy);width:8.5em;max-width:60vw;padding:2px 8px;border:0;border-bottom:2px solid var(--primary);background:var(--sel);border-radius:6px 6px 0 0;outline:none}
+.cmp input.certo{border-color:var(--ok);background:var(--ok-bg)}
+.cmp input.errado{border-color:var(--warn);background:var(--warn-bg)}
+.mini{all:unset;cursor:pointer;margin-left:8px;padding:3px 12px;border-radius:7px;border:1px solid var(--line);font:600 12.5px var(--sans);color:var(--primary);background:var(--surface);vertical-align:middle}
+.mini.forte{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.fb{display:block;font:14px/1.5 var(--sans);margin-top:4px}
+.fb b.ok{color:var(--ok)}.fb b.no{color:var(--warn)}
+.mnt{display:flex;flex-direction:column;gap:10px;padding:12px 0;border-top:1px dashed var(--line)}
+.mnt:first-of-type{border-top:0}
+.mnt-resp{min-height:46px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;border-radius:9px;border:2px dashed var(--line)}
+.mnt-resp.certo{border-color:var(--ok);border-style:solid;background:var(--ok-bg)}
+.mnt-resp.errado{border-color:var(--warn);border-style:solid;background:var(--warn-bg)}
+.mnt-pecas{display:flex;flex-wrap:wrap;gap:6px}
+.peca{all:unset;cursor:pointer;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font:500 15.5px var(--sans);color:var(--navy)}
+.peca:hover{border-color:var(--primary)}
+.peca:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.mnt-acoes{display:flex;gap:6px;flex-wrap:wrap}
+.mnt-acoes .mini{margin:0}
+.fc-f.emo{font-size:52px;line-height:1.1;text-align:center}
+.filtro{width:100%;max-width:420px;height:42px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font:15px var(--sans);background:var(--surface);color:var(--ink);margin:6px 0 4px}
+
+/* barra inferior */
+.navbar{height:var(--bottom);flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:0 24px;background:var(--surface);border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:9px;font:500 13px var(--sans);text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--navy);transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--primary)}
+.btn.prox{justify-self:end;background:var(--primary);border-color:var(--primary);color:var(--primary-ink);font-weight:600;min-width:120px;justify-content:center}
+.btn.prox:hover{filter:brightness(1.08)}
+.btn.prev{justify-self:start}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.pos{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);min-width:150px}
+.pos .bar{width:180px;height:5px}
+
+/* busca */
+.busca{position:fixed;inset:0;background:rgba(16,38,75,.32);display:flex;justify-content:center;align-items:flex-start;padding:10vh 16px 16px;z-index:50}
+.busca[hidden],.veu[hidden]{display:none}
+.busca-box{width:min(680px,100%);background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 48px rgba(16,38,75,.22);overflow:hidden;display:flex;flex-direction:column;max-height:76vh}
+.busca-in{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);color:var(--muted)}
+.busca-in input{flex:1;border:0;background:transparent;font:16px var(--sans);color:var(--ink);outline:none}
+.busca-res{list-style:none;margin:0;padding:6px;overflow-y:auto}
+.busca-res a{display:block;padding:10px 12px;border-radius:9px;text-decoration:none;color:var(--ink)}
+.busca-res a:hover,.busca-res a:focus-visible{background:var(--sel);outline:none}
+.busca-res .onde{font-size:12px;font-weight:600;color:var(--primary)}
+.busca-res .tre{font-size:14px;color:var(--muted);margin-top:2px}
+.busca-res mark{background:var(--sel);color:var(--primary);border-radius:3px;padding:0 2px}
+.busca-vazio{padding:16px;color:var(--muted);font-size:14px}
+
+.veu{display:none}
+.erro{font:16px/1.6 var(--sans)}
+
+/* ================= responsivo ================= */
+@media (max-width:1180px){:root{--side:300px}.inner{padding-inline:clamp(18px,4vw,48px)}}
+@media (max-width:900px){
+  .app,.app.recolhido{grid-template-columns:minmax(0,1fr);--side:min(340px,86vw)}
+  .topbar{grid-template-columns:auto minmax(0,1fr) auto}
+  .brand{border-right:0;padding:0 14px}
+  .brand small{display:none}
+  .crumbs{padding:0 6px}
+  .side{position:fixed;top:calc(var(--top) + var(--tabs));bottom:0;left:0;width:var(--side);z-index:40;transform:translateX(-100%);transition:transform .22s;box-shadow:0 0 40px rgba(16,38,75,.2)}
+  .app.menu-aberto .side{transform:none}
+  .app.menu-aberto .veu{display:block;position:fixed;inset:calc(var(--top) + var(--tabs)) 0 0 0;background:rgba(16,38,75,.28);z-index:30}
+  .col{grid-column:1}
+  .reader{padding:12px}
+}
+@media (max-width:600px){
+  .crumbs{display:none}
+  .shelf{padding:0 8px}
+  .tab{padding:0 10px}
+  .pal{grid-template-columns:52px 1fr;padding:14px}
+  .pal-emo{font-size:36px}
+  .brand-ico{width:34px;height:34px}
+  .tools{padding:0 8px}
+  .icon-btn{width:40px;height:40px}
+  h1{font-size:clamp(28px,8vw,34px)}
+  .inner{padding:18px 16px 48px}
+  .navbar{padding:0 12px;gap:8px}
+  .btn{padding:0 12px}
+  .btn .txt{display:none}
+  .btn.prox{min-width:0}
+  .pos{min-width:0}
+  .pos .bar{width:110px}
+  .box{padding:14px 14px;gap:12px}
+  .box .ico{width:34px;height:34px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Z"/><path d="M12 6.5v13"/></svg></span>
+      <span><strong>Biblioteca de Estudos</strong><small id="brandSub">PSS Ministério da Saúde 2026</small></span>
+    </a>
+    <nav class="crumbs" aria-label="Você está em"><ol id="crumbs"></ol></nav>
+    <div class="tools">
+      <button class="icon-btn" id="btnTema" type="button" aria-label="Alternar tema claro ou escuro"></button>
+      <button class="icon-btn" id="btnAnki" type="button" aria-label="Exportar flashcards para o Anki"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/></svg></button>
+      <button class="icon-btn" id="btnBusca" type="button" aria-label="Buscar no livro (atalho: /)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+      <button class="icon-btn" id="btnMenu" type="button" aria-label="Mostrar ou ocultar o sumário" aria-controls="sumario"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </header>
+  <nav class="shelf" id="shelf" aria-label="Livros"></nav>
+
+  <aside class="side" id="sumario" aria-label="Sumário">
+    <div class="side-scroll">
+      <div id="edBox" hidden><h2 class="side-lbl">Edital</h2><ol class="lista" id="editais"></ol><hr></div>
+      <h2 class="side-lbl" id="capsLbl">Sumário</h2>
+      <div class="pri-leg" id="priLeg" aria-label="Cores por prioridade de estudo"><span><i style="background:var(--pri-alta)"></i>Estude primeiro</span><span><i style="background:var(--pri-media)"></i>Depois</span><span><i style="background:var(--pri-baixa)"></i>Por último / já domina</span></div>
+      <ol class="lista" id="caps"></ol>
+      <div id="resBox" hidden><hr><h2 class="side-lbl">Resumos das leis</h2><ol class="lista leve" id="resumos"></ol></div>
+      <div id="leisBox" hidden><hr><h2 class="side-lbl">Leis · texto oficial</h2><ol class="lista leve" id="leis"></ol></div>
+      <div id="extBox" hidden><hr><h2 class="side-lbl">Consulta</h2><ol class="lista" id="extras"></ol></div>
+    </div>
+    <div class="side-prog" aria-live="off">
+      <svg class="ring" width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--track)" stroke-width="3.5"/><circle id="ringArc" cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="94.25" stroke-dashoffset="94.25" transform="rotate(-90 18 18)"/></svg>
+      <span id="progLbl">Progresso do capítulo</span><span class="pct" id="progPct">0%</span>
+      <div class="bar"><i id="progBar"></i></div>
+    </div>
+  </aside>
+  <div class="veu" id="veu"></div>
+
+  <div class="col">
+    <main class="reader" id="reader">
+      <article class="card"><div class="inner" id="page"></div></article>
+    </main>
+    <footer class="navbar" aria-label="Navegação entre capítulos">
+      <a class="btn prev" id="prev" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span class="txt">Anterior</span></a>
+      <div class="pos"><span id="posTxt"></span><div class="bar"><i id="posBar"></i></div></div>
+      <a class="btn prox" id="next" href="#"><span class="txt">Próximo</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a>
+    </footer>
+  </div>
+</div>
+
+<div class="busca" id="busca" hidden role="dialog" aria-modal="true" aria-label="Buscar no livro">
+  <div class="busca-box">
+    <label class="busca-in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr">Termo de busca</span><input id="q" type="search" placeholder="Buscar neste livro…" autocomplete="off"></label>
+    <ul class="busca-res" id="res"></ul>
+  </div>
+</div>
+
+<div class="busca" id="ankiDlg" hidden role="dialog" aria-modal="true" aria-labelledby="ankiTit">
+  <div class="busca-box anki-box">
+    <div class="anki-cab"><h2 id="ankiTit">Exportar para o Anki</h2><button class="icon-btn" id="ankiFechar" type="button" aria-label="Fechar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p>Gera um arquivo com os <b>flashcards</b> e as <b>questões de fixação</b>, separados em baralhos por capítulo.</p>
+    <div class="anki-btns"><button class="btn" id="ankiCap" type="button"></button><button class="btn prox" id="ankiTudo" type="button"></button></div>
+    <ol class="anki-passos">
+      <li>Abra o <b>Anki no computador</b> e vá em <b>Arquivo → Importar</b>.</li>
+      <li>Escolha o arquivo <code>.txt</code> baixado. Os campos, o baralho e as etiquetas já vêm configurados.</li>
+      <li>Em <b>Notas existentes</b>, escolha <b>Atualizar</b>. Assim, ao importar de novo depois de novos capítulos, nada fica duplicado.</li>
+      <li>Clique em <b>Importar</b>. Depois sincronize para ter os cartões no celular (AnkiDroid ou AnkiMobile).</li>
+    </ol>
+  </div>
+</div>
+
+<script src="livro/vendor/marked.min.js"></script>
+<script src="livro/conteudo.js" charset="utf-8"></script>
+<script src="livro/frequencia-en.js" charset="utf-8"></script>
+<script>
+/* ---------- ícones ---------- */
+const I={
+  chev:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+  lua:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>',
+  sol:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>',
+  CAI:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>',
+  PEGADINHA:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 7v6M12 17h.01"/></svg>',
+  AVISO:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 7v6M12 17h.01"/></svg>',
+  SIMPLES:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>',
+  DICA:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 11v6M12 7h.01"/></svg>',
+  EXEMPLO:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg>',
+  TEXTO:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>'
+};
+I.MACETE=I.CAI;I.ERRO='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg>';
+I.som='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+I.play='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
+const CALLOUTS={AVISO:"Atenção",CAI:"Cai na prova",PEGADINHA:"Atenção à pegadinha",EXEMPLO:"Exemplo",DICA:"Dica",TEXTO:"Texto",SIMPLES:"Em palavras simples",MACETE:"Macete",ERRO:"Erro comum de brasileiro"};
+
+/* livros da estante: ALEPA usa as pastas da raiz; os outros ficam em livros/<id>/ */
+const LIVROS=[
+  {id:"alepa",nome:"PSS MS 2026",ico:"🏥",sub:"PSS Ministério da Saúde 2026"}
+];
+const livroDoArquivo=a=>{const m=String(a).match(/^livros\/([^/]+)\//);return m?m[1]:"alepa"};
+const SEM_NUMERO=/\s*\{([^}]*)\}\s*$/;
+/* selos de prioridade: {.cai} = cai muito na AVALIA; {.pouco} = pouco cobrado */
+const SELO={cai:'<span class="selo selo-cai" title="Cai muito nas provas da AVALIA">★ Cai muito</span>',pouco:'<span class="selo selo-pouco" title="Pouco cobrado pela AVALIA">Pouco cobrado</span>'};
+const seloDe=cls=>cls.includes(".cai")?"cai":cls.includes(".pouco")?"pouco":"";
+
+/* ---------- leitura dos capítulos ---------- */
+function frontmatter(md){
+  const m=md.match(/^﻿?---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+  const meta={};
+  if(!m) return {meta,body:md};
+  m[1].split(/\r?\n/).forEach(l=>{const i=l.indexOf(":");if(i>0)meta[l.slice(0,i).trim()]=l.slice(i+1).trim()});
+  return {meta,body:md.slice(m[0].length)};
+}
+const todosLivros=(window.LIVRO||[]).map(c=>{const f=frontmatter(c.md),lv=livroDoArquivo(c.arquivo),pre=(LIVROS.find(l=>l.id===lv)||{}).pre||"";
+  return {arquivo:c.arquivo,...f,livro:lv,id:pre+String(f.meta.capitulo||c.arquivo),num:Number(f.meta.capitulo)||0,lei:f.meta.tipo==="lei"}});
+const todos=todosLivros.filter(c=>c.livro==="alepa");
+const editais=todos.filter(c=>c.meta.tipo==="edital");editais.forEach(c=>c.edital=true);
+const docProgresso={id:"progresso",livro:"alepa",arquivo:"",body:"",num:0,progresso:true,edital:true,meta:{titulo:"Meu progresso",edital:"Dias de estudo, respostas e capítulos concluídos",lead:"Tudo o que você faz no livro é gravado aqui automaticamente."}};
+editais.push(docProgresso);
+const estudo=todos.filter(c=>!c.lei&&!c.edital&&c.meta.tipo!=="resumo").sort((a,b)=>a.num-b.num);
+/* Inglês: lições + páginas de consulta geradas a partir delas */
+const licoes=todosLivros.filter(c=>c.livro==="ingles").sort((a,b)=>a.num-b.num);
+const virt=(id,titulo,tema,lead,tipo)=>({id:"ingles-"+id,livro:"ingles",arquivo:"",body:"",num:0,virtual:tipo,meta:{titulo,tema,lead}});
+const enExtras=[
+  virt("vocabulario","Vocabulário","Todas as palavras das lições","Todas as palavras que você já viu, em ordem de frequência: as primeiras são as que você mais vai ouvir.","vocab"),
+  virt("gramatica","Gramática e macetes","Índice da gramática","Todas as regras e macetes das lições num lugar só.","gram"),
+  Object.assign(virt("progresso","Meu progresso","Lições, palavras e acertos","Tudo o que você faz no livro de Inglês é gravado aqui automaticamente.","prog"),{progresso:true})
+];
+const resumos=todos.filter(c=>c.meta.tipo==="resumo").sort((a,b)=>(+a.meta.ordem||0)-(+b.meta.ordem||0));
+resumos.forEach(c=>c.resumo=true);
+const leis=todos.filter(c=>c.lei).sort((a,b)=>(+a.meta.ordem||0)-(+b.meta.ordem||0));
+const caps=[...estudo,...resumos,...leis,...editais,...licoes,...enExtras];
+const grupoDe=c=>c.livro==="ingles"?(c.virtual?enExtras:licoes):c.edital?editais:c.lei?leis:c.resumo?resumos:estudo;
+const rotulo=c=>c.id==="foco"?"★":c.progresso?"%":c.virtual==="vocab"?"Aa":c.virtual==="gram"?"G":c.edital?"✓":c.lei?"§":c.resumo?"R"+(resumos.indexOf(c)+1):String(c.num);
+const ingles=c=>c.livro==="ingles";
+
+/* seções de cada capítulo, lidas do próprio Markdown (mesma numeração do render) */
+function secoesMd(c){
+  if(c._secs) return c._secs;
+  let n=0,si=0;
+  c._secs=c.body.split(/\r?\n/).filter(l=>/^## /.test(l)).map(l=>{
+    let t=l.slice(3),numerar=true;const a=t.match(SEM_NUMERO);
+    if(a){t=t.replace(SEM_NUMERO,"");if(a[1].split(/\s+/).includes("-"))numerar=false}
+    return {id:"s"+(++si),label:numerar?(c.num?`${c.num}.${++n}`:String(++n)):"",title:t.replace(/[*_`]/g,"").trim(),selo:a?seloDe(a[1]):""};
+  });
+  return c._secs;
+}
+
+/* ---------- markdown -> html ---------- */
+/* blocos ::: tipo ... ::: (questão, completar, montar, palavras, diálogo) */
+const RE_BLOCO=/^:::\s*(questao|completar|montar|palavras|dialogo)\s*\n([\s\S]*?)\n:::\s*$/gm;
+const linhasDe=corpo=>corpo.split("\n").map(l=>l.trim()).filter(Boolean);
+/* quantas respostas gravadas um documento tem (questão = 1; cada linha de completar/montar = 1) */
+function totalQuestoes(c){let n=0;c.body.replace(/\r\n/g,"\n").replace(RE_BLOCO,(_,t,corpo)=>{n+=t==="questao"?1:t==="completar"||t==="montar"?linhasDe(corpo).length:0});return n}
+
+function render(cap){
+  const blocos=[];
+  let md=cap.body.replace(/\r\n/g,"\n");
+  md=md.replace(RE_BLOCO,(_,tipo,corpo)=>{blocos.push({tipo,corpo});return `\n<div class="q-slot" data-q="${blocos.length-1}"></div>\n`});
+  md=md.replace(/\[\^(\d+)\]/g,'<sup class="ref"><a href="#ref-$1" data-ref="$1">$1</a></sup>');
+
+  const tmp=document.createElement("div");
+  tmp.innerHTML=marked.parse(md);
+
+  // quadros: > [!TIPO]
+  tmp.querySelectorAll("blockquote").forEach(bq=>{
+    const p=bq.firstElementChild; if(!p) return;
+    const m=p.innerHTML.match(/^\s*\[!(\w+)\]\s*(<br>)?\s*/);
+    if(!m) return;
+    const tipo=m[1].toUpperCase();
+    p.innerHTML=p.innerHTML.slice(m[0].length);
+    if(!p.innerHTML.trim()) p.remove();
+    const div=document.createElement("div");
+    div.className="box box-"+tipo.toLowerCase();
+    div.setAttribute("role","note");
+    div.innerHTML=`<span class="ico" aria-hidden="true">${I[tipo]||I.DICA}</span><div class="bx"><span class="t">${CALLOUTS[tipo]||tipo}</span>${bq.innerHTML}</div>`;
+    bq.replaceWith(div);
+  });
+  tmp.querySelectorAll("h3,h4").forEach(h=>{const a=h.innerHTML.match(SEM_NUMERO);if(!a)return;h.innerHTML=h.innerHTML.replace(SEM_NUMERO,"");const k=seloDe(a[1]);if(k)h.insertAdjacentHTML("beforeend"," "+SELO[k])});
+  tmp.querySelectorAll("table").forEach(t=>{const w=document.createElement("div");w.className="tw";t.replaceWith(w);w.appendChild(t)});
+  let qn=0,an=0,cn=0,mn=0;
+  tmp.querySelectorAll(".q-slot").forEach(slot=>{
+    const b=blocos[+slot.dataset.q];let el;
+    if(b.tipo==="questao") el=buildQuestao(b.corpo,++qn,cap.id,++an);
+    else if(b.tipo==="completar"){el=buildCompletar(b.corpo,++cn,cap.id,an);an+=linhasDe(b.corpo).length}
+    else if(b.tipo==="montar"){el=buildMontar(b.corpo,++mn,cap.id,an);an+=linhasDe(b.corpo).length}
+    else if(b.tipo==="palavras") el=buildPalavras(b.corpo);
+    else el=buildDialogo(b.corpo);
+    slot.replaceWith(el);
+  });
+  tmp.querySelectorAll('a[href^="http"]').forEach(a=>{a.target="_blank";a.rel="noopener"});
+
+  // agrupar por h2 em seções
+  const out=document.createElement("div");
+  let sec=null,n=0,si=0;
+  [...tmp.childNodes].forEach(node=>{
+    if(node.nodeName==="H2"){
+      sec=document.createElement("section");
+      let txt=node.innerHTML,numerar=true;
+      const a=txt.match(SEM_NUMERO);
+      if(a){
+        txt=txt.replace(SEM_NUMERO,"");
+        a[1].split(/\s+/).forEach(t=>{if(t==="-")numerar=false;else if(t.startsWith("."))sec.classList.add(t.slice(1))});
+      }
+      sec.id="s"+(++si);
+      const label=numerar?(cap.num?`${cap.num}.${++n}`:String(++n)):"";
+      sec.dataset.label=label;
+      sec.dataset.title=txt.replace(/<[^>]+>/g,"");
+      const sk=sec.classList.contains("cai")?"cai":sec.classList.contains("pouco")?"pouco":"";
+      node.innerHTML=(label?`<span class="n">${label}</span>`:"")+`<span>${txt}</span>`+(sk?SELO[sk]:"");
+      sec.appendChild(node);out.appendChild(sec);
+    }else if(sec){sec.appendChild(node)}
+    else out.appendChild(node);
+  });
+  out.querySelectorAll("section.referencias ol > li").forEach((li,i)=>li.id="ref-"+(i+1));
+  out.querySelectorAll("section.flashcards ul").forEach(ul=>{
+    ul.classList.add("fcs");
+    ul.querySelectorAll(":scope > li").forEach(li=>{
+      const h=li.innerHTML,i=h.indexOf(" :: ");if(i<0)return;
+      const frente=h.slice(0,i),soImagem=!/[A-Za-zÀ-ú0-9]/.test(frente.replace(/<[^>]+>/g,""));
+      li.innerHTML=`<button type="button" class="fc" aria-expanded="false"><span class="fc-f${soImagem?" emo":""}">${frente}</span><span class="fc-dica">Toque para ver a resposta</span><span class="fc-v">${h.slice(i+4)}</span></button>`;
+    });
+  });
+  return out;
+}
+
+function buildQuestao(corpo,n,capId,chave){
+  const enun=[],alts=[];let resp=null,expl="",audio="";
+  if(chave===undefined) chave=n;
+  corpo.split("\n").forEach(l=>{
+    let m;
+    if((m=l.match(/^\s*([A-E])\)\s+(.*)$/))) alts.push([m[1],m[2]]);
+    else if((m=l.match(/^\s*=\s*([A-E])\s*\|\s*(.*)$/))){resp=m[1];expl=m[2]}
+    else if((m=l.match(/^\s*🔊\s*(.+)$/))) audio=m[1].trim();
+    else enun.push(l);
+  });
+  if(audio) expl+=` Áudio: *"${audio}"*`;
+  const div=document.createElement("div");
+  div.className="q";
+  const refs=t=>t.replace(/\[\^(\d+)\]/g,'<sup class="ref"><a href="#ref-$1" data-ref="$1">$1</a></sup>');
+  div.innerHTML=`<span class="qn">${audio?"🎧 Ouça e responda · ":""}Questão ${n}</span><div class="enun">${audio?`<button type="button" class="ouvir" data-say="${esc(audio)}">${I.som} Ouvir</button>`:""}${marked.parse(refs(enun.join("\n").trim()))}</div>
+    <div class="alts">${alts.map(([k,t])=>`<button type="button" class="alt" data-k="${k}"><b>${k}</b><span>${marked.parseInline(t)}</span></button>`).join("")}</div>`;
+  div.addEventListener("click",e=>{
+    const b=e.target.closest("button.alt"); if(!b||div.dataset.done) return;
+    div.dataset.done="1";
+    const acertou=b.dataset.k===resp;
+    div.querySelectorAll("button.alt").forEach(x=>{if(x.dataset.k===resp)x.classList.add("certa")});
+    if(!acertou) b.classList.add("errada");
+    const ans=document.createElement("div");
+    ans.className="ans"+(acertou?"":" ruim");
+    ans.setAttribute("role","status");
+    ans.innerHTML=`<b>${acertou?"Correto!":"Errado."}</b> Gabarito: <b>${resp}</b>. ${marked.parseInline(expl)} <button type="button" class="q-refazer">Refazer</button>`;
+    div.appendChild(ans);
+    if(capId){registrarResposta(capId,chave,b.dataset.k,acertou);histQuestao(div,capId,chave)}
+  });
+  div.addEventListener("click",e=>{
+    if(!e.target.closest(".q-refazer")) return;
+    delete div.dataset.done;div.querySelectorAll(".alt").forEach(x=>x.classList.remove("certa","errada"));
+    const a=div.querySelector(".ans");if(a)a.remove();div.querySelector(".alt").focus();
+  });
+  if(capId) histQuestao(div,capId,chave);
+  return div;
+}
+
+/* ---------- Inglês: voz, palavras, diálogo e atividades ---------- */
+const temVoz="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
+let vozes=[];
+function carregarVozes(){if(!temVoz)return;const v=speechSynthesis.getVoices();vozes=v.filter(x=>/^en[-_]US/i.test(x.lang));if(!vozes.length)vozes=v.filter(x=>/^en/i.test(x.lang))}
+if(temVoz){carregarVozes();speechSynthesis.addEventListener&&speechSynthesis.addEventListener("voiceschanged",carregarVozes)}
+const lento=()=>{try{return localStorage.getItem("livroms-voz")==="lenta"}catch(e){return false}};
+function falar(txt,o={}){
+  if(!temVoz)return;
+  const u=new SpeechSynthesisUtterance(txt);u.lang="en-US";u.rate=lento()?.62:.92;
+  if(vozes.length)u.voice=vozes[(o.voz||0)%vozes.length];
+  if(o.inicio)u.onstart=o.inicio;if(o.fim){u.onend=o.fim;u.onerror=o.fim}
+  speechSynthesis.speak(u);
+}
+const btnSom=(txt,rot)=>`<button type="button" class="som" data-say="${esc(txt)}" aria-label="Ouvir: ${esc(rot||txt)}">${I.som}</button>`;
+const normal=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.!?,;:"]+/g," ").replace(/\s+/g," ").trim();
+function rankDe(w){const f=window.FREQ_EN||{},k=String(w).toLowerCase().trim();return /^[a-z]+$/.test(k)?f[k]||0:0}
+function faixa(r){return r<=100?"Top 100":r<=500?"Top 500":r<=1000?"Top 1.000":r<=3000?"Top 3.000":"Top 5.000"}
+
+/* palavra: emoji | palavra | /fonética/ | definição em inglês | exemplo 1 ; exemplo 2 */
+function palavrasDe(corpo){return linhasDe(corpo).map(l=>{const p=l.split("|").map(x=>x.trim());return {emo:p[0],w:p[1]||"",ipa:p[2]||"",def:p[3]||"",ex:(p[4]||"").split(";").map(x=>x.trim()).filter(Boolean)}}).filter(p=>p.w)}
+function cartaoPalavra(p,extra){
+  const r=rankDe(p.w);
+  return `<div class="pal"><div class="pal-emo" aria-hidden="true">${esc(p.emo)}</div>
+    <div class="pal-w"><span lang="en">${esc(p.w)}</span>${btnSom(p.w)}</div>
+    <div class="pal-ipa"><span>${esc(p.ipa)}</span>${r?`<span class="rank" title="É a ${r}ª palavra mais dita em filmes e séries">${faixa(r)} · nº ${r}</span>`:""}</div>
+    <p class="pal-def" lang="en">${marked.parseInline(p.def)}</p>
+    ${p.ex.length?`<ul class="pal-ex">${p.ex.map(e=>`<li>${btnSom(e.replace(/[*_]/g,""))}<span lang="en">${marked.parseInline(e)}</span></li>`).join("")}</ul>`:""}${extra||""}</div>`;
+}
+function buildPalavras(corpo){const d=document.createElement("div");d.className="pals";d.innerHTML=palavrasDe(corpo).map(p=>cartaoPalavra(p)).join("");return d}
+
+/* diálogo: "Nome: fala" por linha; o primeiro a falar fica à esquerda */
+function buildDialogo(corpo){
+  const falas=linhasDe(corpo).map(l=>{const i=l.indexOf(":");return {quem:l.slice(0,i).trim(),txt:l.slice(i+1).trim()}});
+  const nomes=[...new Set(falas.map(f=>f.quem))];
+  const d=document.createElement("div");d.className="dlg";
+  d.innerHTML=`<button type="button" class="dlg-play">${I.play} Ouvir o diálogo</button>`+falas.map((f,i)=>`<div class="fala${nomes.indexOf(f.quem)%2?" dir":""}" data-i="${i}">${btnSom(f.txt.replace(/[*_]/g,""))}<div><div class="quem">${esc(f.quem)}</div><div class="balao" lang="en">${marked.parseInline(f.txt)}</div></div></div>`).join("");
+  d.querySelector(".dlg-play").onclick=()=>{
+    speechSynthesis.cancel();
+    const els=d.querySelectorAll(".fala");
+    falas.forEach((f,i)=>falar(f.txt.replace(/[*_]/g,""),{voz:nomes.indexOf(f.quem),inicio:()=>{els.forEach(e=>e.classList.remove("ativa"));els[i].classList.add("ativa")},fim:()=>{if(i===falas.length-1)els[i].classList.remove("ativa")}}));
+  };
+  return d;
+}
+
+/* completar: "frase com ___ = resposta / outra aceita | explicação" */
+function buildCompletar(corpo,n,capId,base){
+  const d=document.createElement("div");d.className="atv";
+  const itens=linhasDe(corpo).map(l=>{const m=l.match(/^(.*?)\s+=\s+(.*?)(?:\s+\|\s+(.*))?$/);return m?{frase:m[1],resp:m[2].split("/").map(x=>x.trim()),expl:m[3]||""}:null}).filter(Boolean);
+  d.innerHTML=`<span class="qn">✍️ Complete · Atividade ${n}</span><p class="instr">Escreva a palavra que falta e aperte Enter ou Verificar.</p><ol class="cmp">${itens.map((it,i)=>{
+    const [a,b]=it.frase.split("___");
+    return `<li data-i="${i}" lang="en">${marked.parseInline(a)}<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Palavra que falta">${marked.parseInline(b||"")}<button type="button" class="mini forte">Verificar</button><span class="fb" role="status"></span></li>`}).join("")}</ol>`;
+  d.querySelectorAll(".cmp>li").forEach(li=>{
+    const it=itens[+li.dataset.i],inp=li.querySelector("input"),fb=li.querySelector(".fb");
+    const conferir=()=>{
+      if(!inp.value.trim()){inp.focus();return}
+      const ok=it.resp.some(r=>normal(r)===normal(inp.value)),inteira=it.frase.replace("___",it.resp[0]).replace(/[*_]/g,"");
+      inp.classList.toggle("certo",ok);inp.classList.toggle("errado",!ok);
+      fb.innerHTML=`<b class="${ok?"ok":"no"}">${ok?"✔ Correto!":"✘ Resposta: "+esc(it.resp[0])}</b> ${btnSom(inteira)} ${it.expl?marked.parseInline(it.expl):""}`;
+      if(capId)registrarResposta(capId,base+1+(+li.dataset.i),inp.value.trim(),ok);
+    };
+    li.querySelector("button.mini").onclick=conferir;
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();conferir()}});
+    inp.addEventListener("input",()=>{inp.classList.remove("certo","errado");fb.innerHTML=""});
+  });
+  return d;
+}
+
+/* montar: "frase na ordem certa | explicação"; as palavras aparecem embaralhadas */
+function embaralhar(arr,semente){const a=arr.slice();let s=semente||1;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  if(a.length>1&&a.join(" ")===arr.join(" "))a.push(a.shift());return a}
+function buildMontar(corpo,n,capId,base){
+  const d=document.createElement("div");d.className="atv";
+  const itens=linhasDe(corpo).map(l=>{const [f,ex]=l.split(/\s+\|\s+/);const pont=(f.match(/[.!?]$/)||[""])[0];return {frase:f,pont,pal:f.replace(/[.!?]$/,"").split(/\s+/),expl:ex||""}});
+  d.innerHTML=`<span class="qn">🧩 Monte a frase · Atividade ${n}</span><p class="instr">Toque nas palavras na ordem certa. Toque de novo numa palavra da resposta para devolvê-la.</p>`+itens.map((it,i)=>`<div class="mnt" data-i="${i}"><div class="mnt-resp" lang="en" aria-label="Sua frase"></div><div class="mnt-pecas" lang="en">${embaralhar(it.pal,i*7+it.frase.length).map(w=>`<button type="button" class="peca">${esc(w)}</button>`).join("")}</div><div class="mnt-acoes"><button type="button" class="mini forte" data-a="ver">Verificar</button><button type="button" class="mini" data-a="limpar">Limpar</button></div><span class="fb" role="status"></span></div>`).join("");
+  d.querySelectorAll(".mnt").forEach(m=>{
+    const it=itens[+m.dataset.i],resp=m.querySelector(".mnt-resp"),pecas=m.querySelector(".mnt-pecas"),fb=m.querySelector(".fb");
+    const limparFb=()=>{resp.classList.remove("certo","errado");fb.innerHTML=""};
+    m.addEventListener("click",e=>{
+      const p=e.target.closest(".peca");
+      if(p){(p.parentElement===pecas?resp:pecas).appendChild(p);limparFb();return}
+      const a=e.target.closest("[data-a]");if(!a)return;
+      if(a.dataset.a==="limpar"){[...resp.children].forEach(x=>pecas.appendChild(x));limparFb();return}
+      const feita=[...resp.children].map(x=>x.textContent);
+      if(!feita.length)return;
+      const ok=normal(feita.join(" "))===normal(it.pal.join(" "))&&!pecas.children.length;
+      resp.classList.toggle("certo",ok);resp.classList.toggle("errado",!ok);
+      fb.innerHTML=`<b class="${ok?"ok":"no"}">${ok?"✔ Correto!":"✘ Certo seria:"}</b> <span lang="en">${esc(it.frase)}</span> ${btnSom(it.frase)} ${it.expl?marked.parseInline(it.expl):""}`;
+      if(capId)registrarResposta(capId,base+1+(+m.dataset.i),feita.join(" "),ok);
+    });
+  });
+  return d;
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-say]");if(!b||!temVoz)return;
+  speechSynthesis.cancel();b.classList.add("falando");
+  falar(b.dataset.say,{fim:()=>b.classList.remove("falando")});
+});
+if(!temVoz)document.documentElement.classList.add("sem-voz");
+
+/* ---------- interface ---------- */
+const $=s=>document.querySelector(s);
+const app=$("#app"),reader=$("#reader");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const suave=()=>matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+const mobile=()=>matchMedia("(max-width:900px)").matches;
+function capAtual(){const id=decodeURIComponent(location.hash.slice(1).split("/")[0]);return caps.find(c=>c.id===id)||caps[0]}
+const abertos=new Set();
+
+const PRI={alta:"estude primeiro",media:"depois",baixa:"por último ou já domina"};
+function itemHTML(c,cur){
+  const secs=secoesMd(c).filter(s=>s.title);
+  const aberto=abertos.has(c.id);
+  const pri=PRI[c.meta.prioridade];
+  return `<li class="item${c===cur?" on":""}${aberto?" aberto":""}${pri?" pri-"+c.meta.prioridade:""}" data-id="${esc(c.id)}"${pri?` title="Prioridade: ${pri}"`:""}>
+    <div class="item-row"><a class="item-link" href="#${esc(c.id)}"${c===cur?' aria-current="page"':""}><span class="num">${esc(rotulo(c))}</span><span>${esc(c.meta.titulo||c.arquivo)}${DADOS.concl[c.id]&&DADOS.concl[c.id].v?' <span class="ok-mark" title="Concluído">✓</span>':""}</span></a>${secs.length?`<button class="item-tog" type="button" aria-expanded="${aberto}" aria-label="Mostrar seções de ${esc(c.meta.titulo||"")}">${I.chev}</button>`:""}</div>
+    ${secs.length?`<ul class="subs">${secs.map(s=>`<li><a class="sub" href="#${esc(c.id)}/${s.id}" data-cap="${esc(c.id)}" data-s="${s.id}"><span class="num">${esc(s.label||"·")}</span><span>${esc(s.title)}${s.selo==="cai"?' <span class="sub-star" title="Cai muito na AVALIA">★</span>':""}</span></a></li>`).join("")}</ul>`:""}
+  </li>`;
+}
+function montarSumario(cur){
+  const en=ingles(cur);
+  $("#capsLbl").textContent=en?"Lições":"Sumário";
+  $("#priLeg").hidden=en;
+  $("#caps").innerHTML=(en?licoes:estudo).map(c=>itemHTML(c,cur)).join("");
+  $("#edBox").hidden=en||!editais.length;$("#editais").innerHTML=en?"":editais.map(c=>itemHTML(c,cur)).join("");
+  $("#resBox").hidden=en||!resumos.length;$("#resumos").innerHTML=en?"":resumos.map(c=>itemHTML(c,cur)).join("");
+  $("#leisBox").hidden=en||!leis.length;$("#leis").innerHTML=en?"":leis.map(c=>itemHTML(c,cur)).join("");
+  $("#extBox").hidden=!en;$("#extras").innerHTML=en?enExtras.map(c=>itemHTML(c,cur)).join(""):"";
+  $("#progLbl").textContent=en?"Progresso da página":"Progresso do capítulo";
+  montarEstante(cur);
+  const on=document.querySelector(".item.on");
+  if(on){const sc=$(".side-scroll"),r=on.getBoundingClientRect(),b=sc.getBoundingClientRect();if(r.top<b.top||r.top>b.bottom-60)sc.scrollTop+=r.top-b.top-80}
+}
+/* estante: abas dos livros; cada aba volta para a última página aberta naquele livro */
+function ultimaDe(id){try{const u=localStorage.getItem("livroms-ultima-"+id);if(u&&caps.some(c=>c.id===u))return u}catch(e){}
+  const g=id==="ingles"?licoes:estudo;return g.length?g[0].id:(caps.find(c=>c.livro===id)||{}).id}
+function montarEstante(cur){
+  try{localStorage.setItem("livroms-ultima-"+cur.livro,cur.id)}catch(e){}
+  $("#brandSub").textContent=(LIVROS.find(l=>l.id===cur.livro)||LIVROS[0]).sub;
+  $("#shelf").innerHTML=LIVROS.filter(l=>caps.some(c=>c.livro===l.id)).map(l=>`<a class="tab${l.id===cur.livro?" on":""}" href="#${esc(ultimaDe(l.id)||"")}"${l.id===cur.livro?' aria-current="true"':""}><span class="tab-ico" aria-hidden="true">${l.ico}</span>${esc(l.nome)}</a>`).join("");
+}
+function migalhas(cap){
+  const ed=cap.meta.edital||"";
+  let partes=["PSS MS 2026","Ministério da Saúde","Técnico e Analista"];
+  if(ingles(cap)){partes=["Inglês","Conversação · básico",cap.virtual?cap.meta.titulo:"Lição "+cap.num];if(!cap.virtual)partes.push(cap.meta.titulo)}
+  else if(cap.progresso) partes.push("Meu progresso");
+  else if(cap.edital) partes.push(cap.id==="edital"?"Edital oficial":cap.meta.titulo);
+  else if(cap.lei) partes.push("Leis · texto oficial",cap.meta.titulo);
+  else if(cap.resumo) partes.push("Resumos das leis",cap.meta.titulo);
+  else{const p=ed.split(" · ");if(p.length>1){partes.push(p[0].toUpperCase());partes.push(p.slice(1).join(" · ").split(" — ")[0])}else partes.push("Capítulo "+cap.num)}
+  $("#crumbs").innerHTML=partes.map(x=>`<li>${esc(x)}</li>`).join("");
+}
+
+function mostrar(){
+  const page=$("#page");
+  if(!window.marked){page.innerHTML='<div class="erro"><h2>Não foi possível carregar</h2><p>Arquivo <code>livro/vendor/marked.min.js</code> não encontrado.</p></div>';return}
+  if(!caps.length){page.innerHTML='<div class="erro"><h2>Nenhum capítulo encontrado</h2><p>Coloque os arquivos <code>.md</code> na pasta <code>capitulos</code> e dê dois cliques em <code>atualizar-livro.bat</code>.</p></div>';return}
+  const cap=capAtual(),grupo=grupoDe(cap),idx=grupo.indexOf(cap);
+  abertos.add(cap.id);
+  const en=ingles(cap),licao=en&&!cap.virtual;
+  document.title=((cap.lei||cap.resumo||cap.edital||cap.virtual)?cap.meta.titulo:`${licao?"Lição":"Cap."} ${cap.num} · ${cap.meta.titulo||""}`)+" · Biblioteca de Estudos";
+  if(temVoz)speechSynthesis.cancel();
+  montarSumario(cap);migalhas(cap);
+
+  const chip=cap.meta.chip||(en?(cap.virtual?cap.meta.titulo:"Lição "+cap.num):cap.progresso?"Meu progresso":cap.edital?"Edital · acompanhamento":cap.lei?"Lei · texto oficial":cap.resumo?"Resumo "+rotulo(cap):"Capítulo "+cap.num);
+  const linhaMeta=en?"Inglês · Conversação · Nível básico"+(cap.meta.tema?" · "+esc(cap.meta.tema):""):"PSS Ministério da Saúde 2026 · Técnico e Analista (401 a 405)"+(cap.meta.edital?" · "+esc(cap.meta.edital):"");
+  page.innerHTML=`<span class="chip">${esc(chip)}</span>
+    <div class="meta">${linhaMeta}</div>
+    <h1>${(cap.lei||cap.resumo||cap.edital||cap.virtual)?esc(cap.meta.titulo):`${licao?"Lição":"Capítulo"} ${cap.num} — ${esc(cap.meta.titulo||"")}`}</h1>
+    ${cap.meta.lead?`<p class="lead">${marked.parseInline(cap.meta.lead)}</p>`:""}${cap.meta.fonte?`<p class="fonte">Fonte oficial: <a href="${esc(cap.meta.fonte)}" target="_blank" rel="noopener">${esc(cap.meta.fonte)}</a></p>`:""}
+    ${en&&cap.virtual!=="prog"&&cap.virtual!=="gram"?controleVoz():""}
+    <hr class="sep">`;
+  if(cap.progresso) page.insertAdjacentHTML("beforeend",'<div id="progPage"></div>');
+  else if(cap.virtual==="vocab") paginaVocab(page);
+  else if(cap.virtual==="gram") paginaGram(page);
+  else page.append(...render(cap).childNodes);
+  checklist(page,cap);contagens(page);
+  if(cap.progresso) (en?montarProgressoEn:montarProgresso)();
+  else if(!cap.lei&&!cap.edital&&!cap.virtual) blocoConcluir(page,cap);
+
+  const prev=grupo[idx-1],next=grupo[idx+1];
+  ligar($("#prev"),prev);ligar($("#next"),next);
+  const nome=cap.edital||cap.progresso||cap.virtual?"Página":cap.lei?"Lei":cap.resumo?"Resumo":licao?"Lição":"Capítulo";
+  $("#posTxt").textContent=`${nome} ${idx+1} de ${grupo.length}`;
+  $("#posBar").style.width=((idx+1)/grupo.length*100)+"%";
+
+  const alvo=location.hash.split("/")[1]||"";
+  reader.style.scrollBehavior="auto";
+  if(alvo&&document.getElementById(alvo)) document.getElementById(alvo).scrollIntoView();
+  else reader.scrollTop=0;
+  reader.style.scrollBehavior="";
+  observar([...page.querySelectorAll("section")],cap);
+  progresso();
+}
+function ligar(a,c){
+  if(c){a.href="#"+c.id;a.removeAttribute("aria-disabled");a.removeAttribute("tabindex");a.title=c.meta.titulo||""}
+  else{a.href="#";a.setAttribute("aria-disabled","true");a.setAttribute("tabindex","-1");a.removeAttribute("title")}
+}
+
+/* ================= dados do aluno =================
+   Tudo fica em localStorage ("livroms-dados-v1"). Cada registro tem data (t) para
+   juntar dados de dois aparelhos sem perder nada (vale o mais recente). */
+const CHAVE_DADOS="livroms-dados-v1",INICIO="2026-12-04",FIM="2027-01-16",PROVA="2027-01-17";
+const agora=()=>Date.now();
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const hojeIso=()=>iso(new Date());
+function vazio(){return {v:1,ck:{},resp:{},dias:{},concl:{}}}
+function lerDados(){
+  let d;try{d=JSON.parse(localStorage.getItem(CHAVE_DADOS)||"null")}catch(e){}
+  if(!d){d=vazio();try{const velho=JSON.parse(localStorage.getItem("livroms-checklist")||"{}");for(const k in velho)if(velho[k])d.ck[k]={v:true,t:1}}catch(e){}}
+  for(const c of ["ck","resp","dias","concl"]) d[c]=d[c]||{};
+  return d;
+}
+let DADOS=lerDados();
+function salvar(){DADOS.upd=agora();try{localStorage.setItem(CHAVE_DADOS,JSON.stringify(DADOS))}catch(e){}agendarSync()}
+function marcarDia(extraMin){const h=hojeIso(),d=DADOS.dias[h]||(DADOS.dias[h]={min:0,t:0});d.min=Math.round(((d.min||0)+(extraMin||0))*10)/10;d.t=agora()}
+function registrarResposta(capId,n,k,ok){const id=capId+":"+n;(DADOS.resp[id]=DADOS.resp[id]||[]).push({k,ok,t:agora()});marcarDia(0);salvar()}
+function histQuestao(div,capId,n){
+  let h=div.querySelector(".q-hist");const tent=DADOS.resp[capId+":"+n]||[];
+  if(!tent.length){if(h)h.remove();return}
+  if(!h){h=document.createElement("div");h.className="q-hist";div.querySelector(".qn").after(h)}
+  const u=tent[tent.length-1],ac=tent.filter(x=>x.ok).length;
+  h.innerHTML=`<span class="${u.ok?"ok":"no"}">${u.ok?"✔ Acertou":"✘ Errou"} da última vez</span> · ${tent.length} tentativa${tent.length>1?"s":""}, ${ac} acerto${ac===1?"":"s"}`;
+}
+function mesclar(a,b){
+  const r=vazio();
+  for(const c of ["ck","concl"]){r[c]={...a[c]};for(const k in b[c]){if(!r[c][k]||(b[c][k].t||0)>(r[c][k].t||0))r[c][k]=b[c][k]}}
+  r.resp={};const ids=new Set([...Object.keys(a.resp),...Object.keys(b.resp)]);
+  ids.forEach(id=>{const m=new Map();[...(a.resp[id]||[]),...(b.resp[id]||[])].forEach(x=>m.set(x.t+"|"+x.k,x));r.resp[id]=[...m.values()].sort((x,y)=>x.t-y.t)});
+  r.dias={...a.dias};for(const k in b.dias){const x=r.dias[k],y=b.dias[k];if(!x){r.dias[k]=y;continue}
+    r.dias[k]={min:Math.max(x.min||0,y.min||0),t:Math.max(x.t||0,y.t||0)};
+    const mx=(x.mt||0)>=(y.mt||0)?x:y;if(mx.mt!==undefined){r.dias[k].marcado=mx.marcado;r.dias[k].mt=mx.mt}}
+  r.upd=Math.max(a.upd||0,b.upd||0);return r;
+}
+
+/* tempo de estudo: conta minutos com a página aberta e em uso */
+let ultimaAtividade=agora();
+["click","keydown","scroll","touchstart"].forEach(ev=>document.addEventListener(ev,()=>{ultimaAtividade=agora()},{passive:true,capture:true}));
+reader.addEventListener("scroll",()=>{ultimaAtividade=agora()},{passive:true});
+setInterval(()=>{if(document.visibilityState==="visible"&&agora()-ultimaAtividade<120000){marcarDia(.5);salvar();const c=capAtual();if(c.progresso)(ingles(c)?montarProgressoEn:montarProgresso)()}},30000);
+
+/* capítulo concluído */
+function blocoConcluir(page,cap){
+  const b=document.createElement("div");b.className="concluir";page.appendChild(b);
+  const tipo=ingles(cap)?"lição":cap.resumo?"resumo":"capítulo",esta=ingles(cap)?"esta lição":cap.resumo?"este resumo":"este capítulo";
+  const pinta=()=>{const f=DADOS.concl[cap.id]&&DADOS.concl[cap.id].v;
+    b.innerHTML=`<div><b>${f?"Você concluiu "+esta+".":"Terminou de estudar?"}</b><span>${f?"Concluído em "+new Date(DADOS.concl[cap.id].t).toLocaleDateString("pt-BR")+".":"Marque para acompanhar seu avanço em Meu progresso."}</span></div><button type="button" class="btn ${f?"":"prox"}">${f?"Desmarcar":"✓ Concluí "+esta}</button>`;
+    b.querySelector("button").onclick=()=>{DADOS.concl[cap.id]={v:!f,t:agora()};if(!f)marcarDia(0);salvar();pinta();montarSumario(cap)}};
+  pinta();
+}
+
+/* sincronização opcional via Gist privado do GitHub */
+const CHAVE_SYNC="livroms-sync",ARQ_GIST="ms-progresso.json";
+function lerSync(){try{return JSON.parse(localStorage.getItem(CHAVE_SYNC)||"null")}catch(e){return null}}
+function gravarSync(o){try{if(o)localStorage.setItem(CHAVE_SYNC,JSON.stringify(o));else localStorage.removeItem(CHAVE_SYNC)}catch(e){}}
+let syncTimer=0,syncMsg="";
+function agendarSync(){if(!lerSync())return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>sincronizar(),8000)}
+async function api(cfg,metodo,url,corpo){
+  const r=await fetch("https://api.github.com"+url,{method:metodo,headers:{"Authorization":"Bearer "+cfg.token,"Accept":"application/vnd.github+json","Content-Type":"application/json"},body:corpo?JSON.stringify(corpo):undefined});
+  if(!r.ok) throw new Error(r.status===401?"Token inválido ou sem permissão de Gist.":"GitHub respondeu "+r.status+".");
+  return r.json();
+}
+async function sincronizar(){
+  const cfg=lerSync();if(!cfg)return;
+  try{
+    syncMsg="Sincronizando…";pintaSync();
+    if(!cfg.gist){
+      const achado=(await api(cfg,"GET","/gists?per_page=100")).find(g=>g.files&&g.files[ARQ_GIST]);
+      if(achado){cfg.gist=achado.id}else{const g=await api(cfg,"POST","/gists",{description:"Progresso do livro de estudos PSS MS 2026",public:false,files:{[ARQ_GIST]:{content:JSON.stringify(DADOS)}}});cfg.gist=g.id}
+      gravarSync(cfg);
+    }
+    const g=await api(cfg,"GET","/gists/"+cfg.gist);
+    const remoto=g.files&&g.files[ARQ_GIST]?JSON.parse(g.files[ARQ_GIST].content||"{}"):vazio();
+    for(const c of ["ck","resp","dias","concl"]) remoto[c]=remoto[c]||{};
+    DADOS=mesclar(DADOS,remoto);try{localStorage.setItem(CHAVE_DADOS,JSON.stringify(DADOS))}catch(e){}
+    await api(cfg,"PATCH","/gists/"+cfg.gist,{files:{[ARQ_GIST]:{content:JSON.stringify(DADOS)}}});
+    cfg.ultima=agora();gravarSync(cfg);syncMsg="Sincronizado às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+".";
+    const c=capAtual();if(c.progresso)(ingles(c)?montarProgressoEn:montarProgresso)();
+  }catch(e){syncMsg="Não sincronizou: "+e.message}
+  pintaSync();
+}
+function pintaSync(){const el=document.getElementById("syncStatus");if(el)el.textContent=syncMsg||(lerSync()?"Conectado.":"")}
+
+/* página "Meu progresso" */
+function discDe(c){if(c.resumo)return "Legislação e Ética";const e=c.meta.edital||"";
+  if(/Portuguesa/i.test(e))return "Língua Portuguesa";if(/Legisla/i.test(e))return "Legislação e Ética";if(/Racioc/i.test(e))return "Raciocínio Lógico";if(/Inform[aá]tica/i.test(e)&&!/Item/.test(e))return "Noções de Informática";return "Conhecimentos Específicos"}
+function statsDoc(c){let resp=0,ac=0,ultAc=0;const n=totalQuestoes(c);
+  for(let i=1;i<=n;i++){const t=DADOS.resp[c.id+":"+i]||[];if(!t.length)continue;resp++;ac+=t.filter(x=>x.ok).length;if(t[t.length-1].ok)ultAc++}
+  const tent=Object.keys(DADOS.resp).filter(k=>k.startsWith(c.id+":")).reduce((s,k)=>s+DADOS.resp[k].length,0);
+  return {n,resp,tent,ac,err:tent-ac,ultAc}}
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+function estudouDia(k){const d=DADOS.dias[k];if(!d)return false;if(d.mt!==undefined)return !!d.marcado;return (d.min||0)>=10||Object.values(DADOS.resp).some(t=>t.some(x=>iso(new Date(x.t))===k))||Object.values(DADOS.concl).some(x=>x.v&&iso(new Date(x.t))===k)}
+function montarProgresso(){
+  const box=document.getElementById("progPage");if(!box)return;
+  const hoje=hojeIso(),dias=[];
+  for(let d=new Date(2026,9,5);iso(d)<=PROVA;d.setDate(d.getDate()+1))dias.push(new Date(d));
+  const planejados=dias.filter(d=>d.getDay()!==0&&iso(d)<=FIM);
+  const passados=planejados.filter(d=>iso(d)<=hoje);
+  const estudados=passados.filter(d=>estudouDia(iso(d))).length;
+  const faltas=passados.filter(d=>iso(d)<hoje&&!estudouDia(iso(d))).length;
+  let seq=0;for(let d=new Date();;d.setDate(d.getDate()-1)){const k=iso(d);if(k<INICIO)break;if(d.getDay()===0)continue;if(estudouDia(k))seq++;else if(k!==hoje)break}
+  const minTot=Object.values(DADOS.dias).reduce((s,d)=>s+(d.min||0),0);
+  const docs=[...estudo,...resumos];
+  const st=docs.map(c=>({c,...statsDoc(c)}));
+  const tTent=st.reduce((s,x)=>s+x.tent,0),tAc=st.reduce((s,x)=>s+x.ac,0);
+  const concl=docs.filter(c=>DADOS.concl[c.id]&&DADOS.concl[c.id].v).length;
+  const ck=Object.values(DADOS.ck).filter(x=>x.v).length;
+  const horas=m=>m>=60?Math.floor(m/60)+"h"+String(Math.round(m%60)).padStart(2,"0"):Math.round(m)+" min";
+
+  // calendário (semanas de segunda a domingo)
+  const sem=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
+  let cal='<div class="cal-cab">'+sem.map(x=>"<span>"+x+"</span>").join("")+"</div><div class=\"cal\">";
+  const off=(dias[0].getDay()+6)%7;for(let i=0;i<off;i++)cal+='<span class="dia vazio"></span>';
+  dias.forEach(d=>{const k=iso(d),dom=d.getDay()===0,reg=DADOS.dias[k],min=reg?Math.round(reg.min||0):0;
+    let cls="futuro",tit="";
+    if(k===PROVA){cls="prova";tit="Dia da prova"}
+    else if(dom){cls="folga";tit="Domingo: descanso"}
+    else if(k>hoje){cls="futuro";tit="Ainda não chegou"}
+    else if(estudouDia(k)){cls="feito"+(min>=120?" n3":min>=60?" n2":" n1");tit="Estudou"+(min?" · "+horas(min):"")}
+    else if(k===hoje){cls="hoje";tit="Hoje: ainda sem registro"}
+    else {cls="falta";tit="Faltou"}
+    if(k===hoje)cls+=" eh-hoje";
+    const clic=!dom&&k<=hoje&&k!==PROVA;
+    cal+=`<${clic?"button type=\"button\"":"span"} class="dia ${cls}" data-dia="${k}" title="${d.toLocaleDateString("pt-BR")} · ${tit}${clic?" (clique para alternar)":""}"><b>${d.getDate()===1||k===INICIO?d.getDate()+" "+["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][d.getMonth()]:d.getDate()}</b>${min?"<i>"+horas(min)+"</i>":""}</${clic?"button":"span"}>`});
+  cal+="</div>";
+
+  // por disciplina
+  const porDisc={};st.forEach(x=>{const d=discDe(x.c);const o=porDisc[d]=porDisc[d]||{tent:0,ac:0};o.tent+=x.tent;o.ac+=x.ac});
+  const discHtml=Object.entries(porDisc).map(([d,o])=>`<div class="eg-linha"><span class="nm">${esc(d)}</span><div class="bar"><i style="width:${pct(o.ac,o.tent)}%"></i></div><span>${o.tent?pct(o.ac,o.tent)+"%":"–"}</span></div>`).join("");
+
+  const linhas=st.map(x=>{const f=DADOS.concl[x.c.id]&&DADOS.concl[x.c.id].v;
+    return `<tr><td><a href="#${esc(x.c.id)}">${esc(rotulo(x.c))} · ${esc(x.c.meta.titulo)}</a></td><td>${x.resp}/${x.n}</td><td>${x.tent?pct(x.ac,x.tent)+"%":"–"}</td><td>${x.tent?x.err:"–"}</td><td>${f?"✓":""}</td></tr>`}).join("");
+
+  const cfg=lerSync();
+  box.innerHTML=`
+  <div class="kpis">
+    <div class="kpi"><b>${estudados}</b><span>dias estudados<br>de ${passados.length} até hoje</span></div>
+    <div class="kpi ${faltas?"alerta":""}"><b>${faltas}</b><span>dias que faltou<br>estudar</span></div>
+    <div class="kpi"><b>${seq}</b><span>dias seguidos<br>(sem contar domingos)</span></div>
+    <div class="kpi"><b>${horas(minTot)}</b><span>tempo de estudo<br>registrado</span></div>
+    <div class="kpi"><b>${tTent?pct(tAc,tTent)+"%":"–"}</b><span>de acertos<br>${tAc} de ${tTent} respostas</span></div>
+    <div class="kpi"><b>${concl}/${docs.length}</b><span>capítulos e resumos<br>concluídos</span></div>
+  </div>
+
+  <section><h2><span>Calendário de estudo</span></h2>
+  <p class="nota-p">De 05/10 até a prova. Verde = estudou (mais escuro = mais tempo); vermelho = faltou; cinza = domingo de descanso. O dia conta como estudado com 10 minutos de uso, uma questão respondida ou um capítulo concluído. Clique num dia para marcar ou desmarcar manualmente.</p>
+  <div class="cal-box">${cal}</div></section>
+
+  <section><h2><span>Acertos por disciplina</span></h2><div class="edital-geral">${discHtml||'<p class="eg-nota">Responda questões para ver seus números.</p>'}</div></section>
+
+  <section><h2><span>Por capítulo</span></h2>
+  <div class="tw"><table><thead><tr><th>Capítulo / resumo</th><th>Respondidas</th><th>Acertos</th><th>Erros</th><th>Concluído</th></tr></thead><tbody>${linhas}</tbody></table></div>
+  <p class="nota-p">Itens do edital marcados como estudados: <b>${ck}</b> (veja em <a href="#edital">Acompanhamento do Edital</a>).</p></section>
+
+  <section><h2><span>Guardar e sincronizar</span></h2>
+  <p class="nota-p">Seus dados ficam salvos <b>neste navegador</b>. Para usar o mesmo progresso no computador e no celular, conecte um <b>Gist privado</b> da sua conta GitHub (grátis). O token fica guardado só neste aparelho.</p>
+  ${cfg?`<div class="sync-box"><span id="syncStatus"></span><div class="anki-btns"><button class="btn prox" id="syncAgora" type="button">Sincronizar agora</button><button class="btn" id="syncSair" type="button">Desconectar</button></div></div>`
+  :`<ol class="anki-passos"><li>No GitHub: <b>Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token</b>.</li><li>Marque <b>só</b> a permissão <code>gist</code>, sem prazo de validade, e gere o token.</li><li>Cole o token abaixo e clique em Conectar. Repita no celular com o mesmo token.</li></ol>
+  <div class="sync-box"><label class="sr" for="syncToken">Token do GitHub</label><input id="syncToken" type="password" placeholder="ghp_…" autocomplete="off"><button class="btn prox" id="syncConectar" type="button">Conectar</button><span id="syncStatus"></span></div>`}
+  <div class="anki-btns" style="margin-top:14px"><button class="btn" id="bkpBaixar" type="button">Baixar backup (.json)</button><label class="btn" for="bkpArq">Restaurar backup</label><input id="bkpArq" type="file" accept=".json,application/json" hidden></div></section>`;
+
+  box.querySelectorAll("button.dia").forEach(b=>b.onclick=()=>{const k=b.dataset.dia,d=DADOS.dias[k]||(DADOS.dias[k]={min:0,t:agora()});d.marcado=!estudouDia(k);d.mt=agora();salvar();montarProgresso()});
+  const q=id=>document.getElementById(id);
+  if(q("syncConectar"))q("syncConectar").onclick=()=>{const t=q("syncToken").value.trim();if(!t){syncMsg="Cole o token.";pintaSync();return}gravarSync({token:t});montarProgresso();sincronizar()};
+  if(q("syncAgora"))q("syncAgora").onclick=()=>sincronizar();
+  if(q("syncSair"))q("syncSair").onclick=()=>{gravarSync(null);syncMsg="";montarProgresso()};
+  q("bkpBaixar").onclick=()=>{const blob=new Blob([JSON.stringify(DADOS,null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ms-progresso-"+hojeIso()+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+  q("bkpArq").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const o=JSON.parse(t);for(const c of ["ck","resp","dias","concl"])o[c]=o[c]||{};DADOS=mesclar(DADOS,o);salvar();montarProgresso();syncMsg="Backup restaurado.";pintaSync()}).catch(()=>{syncMsg="Arquivo inválido.";pintaSync()})};
+  pintaSync();
+}
+
+/* ================= páginas do livro de Inglês ================= */
+function controleVoz(){
+  if(!temVoz)return "";
+  const l=lento();
+  return `<div class="voz" role="group" aria-label="Velocidade da voz"><span>🔊 Voz:</span><button type="button" data-voz="normal" aria-pressed="${!l}">Normal</button><button type="button" data-voz="lenta" aria-pressed="${l}">Devagar 🐢</button></div>`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-voz]");if(!b)return;try{localStorage.setItem("livroms-voz",b.dataset.voz)}catch(x){}
+  b.parentElement.querySelectorAll("[data-voz]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));falar(b.dataset.voz==="lenta"?"This is the slow voice.":"This is the normal voice.")});
+
+/* todas as palavras das lições, sem repetir, em ordem de frequência */
+function todasPalavras(){
+  const vistas=new Map();
+  licoes.forEach(c=>c.body.replace(/\r\n/g,"\n").replace(RE_BLOCO,(_,t,corpo)=>{if(t==="palavras")palavrasDe(corpo).forEach(p=>{const k=p.w.toLowerCase();if(!vistas.has(k))vistas.set(k,{...p,c})})}));
+  return [...vistas.values()].sort((a,b)=>(rankDe(a.w)||9e9)-(rankDe(b.w)||9e9));
+}
+function paginaVocab(page){
+  const ps=todasPalavras();
+  page.insertAdjacentHTML("beforeend",`<p class="nota-p">${ps.length} palavras e expressões. O selo verde mostra a posição da palavra entre as mais ditas em filmes e séries.</p>
+    <label class="sr" for="filtroVoc">Filtrar palavras</label><input class="filtro" id="filtroVoc" type="search" placeholder="Filtrar (ex.: coffee)" autocomplete="off">
+    <div class="pals" id="vocLista">${ps.map(p=>cartaoPalavra(p,`<div class="pal-onde"><a href="#${esc(p.c.id)}">Lição ${p.c.num} · ${esc(p.c.meta.titulo)}</a></div>`).replace('<div class="pal"',`<div class="pal" data-w="${esc((p.w+" "+p.def).toLowerCase())}"`)).join("")}</div>`);
+  page.querySelector("#filtroVoc").addEventListener("input",e=>{const t=e.target.value.toLowerCase().trim();page.querySelectorAll("#vocLista .pal").forEach(x=>x.hidden=!!t&&!x.dataset.w.includes(t))});
+}
+function paginaGram(page){
+  const blocos=licoes.map(c=>{const secs=secoesMd(c).filter(s=>/^(Gramática|Macetes|Pronúncia)/i.test(s.title));
+    return secs.length?`<h3>Lição ${c.num} · ${esc(c.meta.titulo)}</h3><ul>${secs.map(s=>`<li><a href="#${esc(c.id)}/${s.id}">${esc(s.title)}</a></li>`).join("")}</ul>`:""}).join("");
+  page.insertAdjacentHTML("beforeend",blocos||'<p class="nota-p">Nenhuma lição ainda.</p>');
+}
+function montarProgressoEn(){
+  const box=document.getElementById("progPage");if(!box)return;
+  const st=licoes.map(c=>({c,...statsDoc(c)}));
+  const tTent=st.reduce((s,x)=>s+x.tent,0),tAc=st.reduce((s,x)=>s+x.ac,0),tResp=st.reduce((s,x)=>s+x.resp,0),tN=st.reduce((s,x)=>s+x.n,0);
+  const feita=c=>DADOS.concl[c.id]&&DADOS.concl[c.id].v;
+  const concl=licoes.filter(feita).length;
+  const ps=todasPalavras(),aprend=ps.filter(p=>feita(p.c)).length;
+  const linhas=st.map(x=>`<tr><td><a href="#${esc(x.c.id)}">${x.c.num} · ${esc(x.c.meta.titulo)}</a></td><td>${x.resp}/${x.n}</td><td>${x.tent?pct(x.ac,x.tent)+"%":"–"}</td><td>${x.tent?x.err:"–"}</td><td>${feita(x.c)?"✓":""}</td></tr>`).join("");
+  box.innerHTML=`<div class="kpis">
+    <div class="kpi"><b>${concl}/${licoes.length}</b><span>lições<br>concluídas</span></div>
+    <div class="kpi"><b>${aprend}/${ps.length}</b><span>palavras de lições<br>concluídas</span></div>
+    <div class="kpi"><b>${tResp}/${tN}</b><span>atividades<br>respondidas</span></div>
+    <div class="kpi"><b>${tTent?pct(tAc,tTent)+"%":"–"}</b><span>de acertos<br>${tAc} de ${tTent} respostas</span></div>
+  </div>
+  <section><h2><span>Por lição</span></h2>
+  <div class="tw"><table><thead><tr><th>Lição</th><th>Respondidas</th><th>Acertos</th><th>Erros</th><th>Concluída</th></tr></thead><tbody>${linhas}</tbody></table></div>
+  <p class="nota-p">Os dias em que você estuda Inglês também contam no calendário de <a href="#progresso">Meu progresso</a>. O backup e a sincronização de lá guardam os dois livros.</p></section>`;
+}
+function cartoesIngles(c){
+  const corpo=c.body.replace(/\r\n/g,"\n"),lista=[],pad=String(c.num).padStart(2,"0");
+  const deck=("Inglês::Lição "+pad+" - "+c.meta.titulo).replace(/[\t"]/g,""),tag="ingles licao"+pad;
+  corpo.replace(RE_BLOCO,(_,t,b)=>{if(t==="palavras")palavrasDe(b).forEach(p=>{
+    const tampa=s=>inlineAnki(s).replace(new RegExp("\\b"+p.w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","gi"),"____");
+    lista.push([`<div style="font-size:64px">${p.emo}</div>${inlineAnki(p.def)}${p.ex[0]?"<br><br><i>"+tampa(p.ex[0])+"</i>":""}`,`<b>${esc(p.w)}</b> ${esc(p.ipa)}${p.ex.length?"<br><br><i>"+p.ex.map(inlineAnki).join("<br>")+"</i>":""}`,deck,tag+" palavra"])})});
+  const m=corpo.match(/^## Flashcards[^\n]*\n([\s\S]*?)(?=^## |\s*$(?![\s\S]))/m);
+  if(m) m[1].split("\n").forEach(l=>{const x=l.match(/^-\s+(.*?)\s+::\s+(.*)$/);if(x)lista.push([inlineAnki(x[1]),inlineAnki(x[2]),deck,tag+" flashcard"])});
+  return lista;
+}
+
+/* checklist do edital: itens "- [ ]" viram caixas marcáveis, salvas neste navegador */
+const CHAVE_CK="livroms-checklist";
+function lerCk(){const o={};for(const k in DADOS.ck)if(DADOS.ck[k].v)o[k]=true;return o}
+function checklist(page,cap){
+  const lis=[...page.querySelectorAll("li")].filter(li=>li.firstElementChild&&li.firstElementChild.matches('input[type="checkbox"]'));
+  if(!lis.length) return;
+  const est=lerCk();
+  lis.forEach((li,i)=>{
+    const cb=li.firstElementChild,txt=li.textContent.split("→")[0].replace(/\s+/g," ").trim();
+    const k=cap.id+":"+txt;
+    li.classList.add("task");li.parentElement.classList.add("tasks");
+    cb.disabled=false;cb.id="ck-"+i;cb.checked=!!est[k];cb.dataset.k=k;
+    cb.setAttribute("aria-label","Marcar como estudado: "+txt);
+    li.classList.toggle("feito",cb.checked);
+    cb.addEventListener("change",()=>{DADOS.ck[k]={v:cb.checked,t:agora()};if(cb.checked)marcarDia(0);salvar();li.classList.toggle("feito",cb.checked);barrasCk(page)});
+  });
+  page.querySelectorAll("section").forEach(sec=>{if(sec.querySelector("li.task")){const d=document.createElement("div");d.className="sec-prog";sec.querySelector("h2").after(d)}});
+  barrasCk(page);
+}
+function barrasCk(page){
+  const conta=el=>{const t=el.querySelectorAll("li.task").length,f=el.querySelectorAll("li.task.feito").length;return [f,t]};
+  page.querySelectorAll(".sec-prog").forEach(d=>{const [f,t]=conta(d.parentElement),p=t?Math.round(f/t*100):0;
+    d.innerHTML=`<span>${f} de ${t} itens estudados</span><div class="bar"><i style="width:${p}%"></i></div><b>${p}%</b>`});
+  page.querySelectorAll(".edital-geral").forEach(g=>{
+    const [f,t]=conta(page),p=t?Math.round(f/t*100):0;
+    const linhas=[...page.querySelectorAll("section")].filter(s=>s.querySelector("li.task")).map(s=>{const [a,b]=conta(s),q=b?Math.round(a/b*100):0;
+      return `<div class="eg-linha"><a href="#${capAtual().id}/${s.id}">${esc(s.dataset.title)}</a><div class="bar"><i style="width:${q}%"></i></div><span>${a}/${b}</span></div>`}).join("");
+    g.innerHTML=`<div class="eg-topo"><div><b class="eg-num">${p}%</b><span>do edital estudado · ${f} de ${t} itens</span></div><div class="bar grande"><i style="width:${p}%"></i></div></div>${linhas}<p class="eg-nota">Suas marcações são gravadas automaticamente (veja <a href="#progresso">Meu progresso</a>).</p>`;
+  });
+}
+function contagens(page){
+  page.querySelectorAll(".contagem[data-ate]").forEach(el=>{
+    const [y,m,d]=el.dataset.ate.split("-").map(Number),hoje=new Date();
+    const dias=Math.round((new Date(y,m-1,d)-new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()))/864e5);
+    el.textContent=dias>1?dias+" dias":dias===1?"1 dia":dias===0?"é hoje":"já passou";
+  });
+}
+
+/* flashcards */
+document.addEventListener("click",e=>{const b=e.target.closest("button.fc");if(!b)return;const v=b.classList.toggle("virado");b.setAttribute("aria-expanded",String(v))});
+
+/* exportação para o Anki (arquivo de texto com cabeçalhos do Anki) */
+function inlineAnki(t){return marked.parseInline(t.replace(/\[\^\d+\]/g,"")).replace(/\t/g," ").trim()}
+function cartoesDe(c){
+  const corpo=c.body.replace(/\r\n/g,"\n"),lista=[];
+  const pad=n=>String(n).padStart(2,"0");
+  if(ingles(c))return cartoesIngles(c);
+  const nomeDeck="PSS MS 2026::"+(c.resumo?"Resumos::"+rotulo(c)+" - "+c.meta.titulo:"Cap "+pad(c.num)+" - "+c.meta.titulo).replace(/::(?=[^:]*$)/,"::").replace(/[\t"]/g,"");
+  const ref=c.resumo?rotulo(c):"Cap. "+c.num;
+  const tagBase="alepa "+(c.resumo?"resumo_"+rotulo(c):"cap"+pad(c.num));
+  const m=corpo.match(/^## Flashcards[^\n]*\n([\s\S]*?)(?=^## |\s*$(?![\s\S]))/m);
+  if(m) m[1].split("\n").forEach(l=>{const x=l.match(/^-\s+(.*?)\s+::\s+(.*)$/);if(x)lista.push([inlineAnki(x[1]),inlineAnki(x[2]),nomeDeck,tagBase+" flashcard"])});
+  let n=0;
+  corpo.replace(/^:::\s*questao\s*\n([\s\S]*?)\n:::\s*$/gm,(_,q)=>{
+    n++;const en=[],al=[];let r="",ex="";
+    q.split("\n").forEach(l=>{let y;if((y=l.match(/^\s*([A-E])\)\s+(.*)$/)))al.push(y[1]+") "+inlineAnki(y[2]));else if((y=l.match(/^\s*=\s*([A-E])\s*\|\s*(.*)$/))){r=y[1];ex=inlineAnki(y[2])}else if(l.trim())en.push(inlineAnki(l))});
+    lista.push([`<b>${ref} · Questão ${n}</b><br>${en.join("<br>")}<br><br>${al.join("<br>")}`,`<b>Gabarito: ${r}</b><br>${ex}`,nomeDeck,tagBase+" questao"]);
+  });
+  return lista;
+}
+const fontesAnki=()=>ingles(capAtual())?licoes:[...estudo,...resumos];
+function baixarAnki(docs,nome){
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const linhas=["#separator:tab","#html:true","#deck column:3","#tags column:4"];
+  docs.forEach(c=>cartoesDe(c).forEach(r=>linhas.push(r.map(q).join("\t"))));
+  const blob=new Blob([linhas.join("\n")+"\n"],{type:"text/plain;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+function abrirAnki(){
+  const c=capAtual(),temCap=!c.lei&&!c.edital&&!c.virtual,nCap=temCap?cartoesDe(c).length:0,nTudo=fontesAnki().reduce((t,d)=>t+cartoesDe(d).length,0);
+  const bc=$("#ankiCap");bc.hidden=!temCap;bc.textContent=temCap?`Só ${ingles(c)?"esta lição":c.resumo?"este resumo":"este capítulo"} (${nCap} cartões)`:"";
+  $("#ankiTudo").textContent=ingles(c)?`Todas as lições de Inglês (${nTudo} cartões)`:`Tudo: capítulos e resumos (${nTudo} cartões)`;
+  $("#ankiDlg").hidden=false;$("#ankiTudo").focus();
+}
+$("#btnAnki").addEventListener("click",abrirAnki);
+$("#ankiFechar").addEventListener("click",()=>{$("#ankiDlg").hidden=true;$("#btnAnki").focus()});
+$("#ankiDlg").addEventListener("click",e=>{if(e.target.id==="ankiDlg")$("#ankiDlg").hidden=true});
+$("#ankiCap").addEventListener("click",()=>{const c=capAtual();baixarAnki([c],ingles(c)?"ingles-anki-licao"+String(c.num).padStart(2,"0")+".txt":"ms-anki-"+(c.resumo?rotulo(c):"cap"+String(c.num).padStart(2,"0"))+".txt")});
+$("#ankiTudo").addEventListener("click",()=>baixarAnki(fontesAnki(),ingles(capAtual())?"ingles-anki-completo.txt":"ms-anki-completo.txt"));
+
+/* destaca a seção visível no sumário */
+let obs;
+function observar(secs,cap){
+  if(obs) obs.disconnect();
+  const links=[...document.querySelectorAll(`.item.on .sub`)];
+  obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.dataset.s===e.target.id))}),{root:reader,rootMargin:"-20% 0px -70% 0px"});
+  secs.forEach(s=>obs.observe(s));
+}
+
+/* progresso de leitura do capítulo */
+function progresso(){
+  const max=reader.scrollHeight-reader.clientHeight;
+  const p=max>0?Math.min(100,Math.round(reader.scrollTop/max*100)):100;
+  $("#progPct").textContent=p+"%";$("#progBar").style.width=p+"%";
+  $("#ringArc").setAttribute("stroke-dashoffset",(94.25*(1-p/100)).toFixed(2));
+}
+let raf=0;reader.addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;progresso()})},{passive:true});
+
+/* cliques */
+document.addEventListener("click",e=>{
+  const tog=e.target.closest(".item-tog");
+  if(tog){const li=tog.closest(".item"),id=li.dataset.id;
+    if(abertos.has(id)){abertos.delete(id);li.classList.remove("aberto");tog.setAttribute("aria-expanded","false")}
+    else{abertos.add(id);li.classList.add("aberto");tog.setAttribute("aria-expanded","true")}
+    return}
+  const sub=e.target.closest(".sub");
+  if(sub&&sub.dataset.cap===capAtual().id){
+    e.preventDefault();const el=document.getElementById(sub.dataset.s);
+    if(el){el.scrollIntoView({behavior:suave(),block:"start"});history.replaceState(null,"","#"+sub.dataset.cap+"/"+sub.dataset.s)}
+    fecharMenu();return}
+  const ref=e.target.closest("sup.ref a");
+  if(ref){e.preventDefault();const el=document.getElementById("ref-"+ref.dataset.ref);
+    if(el){el.scrollIntoView({behavior:suave(),block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}
+    return}
+  if(e.target.closest(".side a")) fecharMenu();
+});
+
+/* menu, tema e busca */
+function fecharMenu(){if(mobile())app.classList.remove("menu-aberto")}
+$("#btnMenu").addEventListener("click",()=>{
+  if(mobile())app.classList.toggle("menu-aberto");
+  else{app.classList.toggle("recolhido");try{localStorage.setItem("livroms-menu",app.classList.contains("recolhido")?"0":"1")}catch(e){}}
+});
+$("#veu").addEventListener("click",()=>app.classList.remove("menu-aberto"));
+try{if(localStorage.getItem("livroms-menu")==="0")app.classList.add("recolhido")}catch(e){}
+
+function temaAtual(){const t=document.documentElement.dataset.theme;return t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}
+function iconeTema(){const d=temaAtual()==="dark";$("#btnTema").innerHTML=d?I.sol:I.lua;$("#btnTema").setAttribute("aria-label",d?"Usar tema claro":"Usar tema escuro")}
+$("#btnTema").addEventListener("click",()=>{const n=temaAtual()==="dark"?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("livroms-tema",n)}catch(e){}iconeTema()});
+iconeTema();
+
+const semAcento=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+let indice=null;
+function montarIndice(){
+  indice=[];
+  caps.forEach(c=>{
+    const secs=secoesMd(c);let si=-1;
+    c.body.split(/\r?\n/).forEach(l=>{
+      if(/^## /.test(l)){si++;return}
+      const txt=l.replace(/<[^>]+>/g," ").replace(/\[\^\d+\]/g,"").replace(/^[>#:=\-*|\s]+|[*_`|]/g," ").replace(/\s+/g," ").trim();
+      if(txt.length<3||/^\[!\w+\]$/.test(txt)||/^questao$/.test(txt)) return;
+      indice.push({c,s:secs[si]||null,txt,norm:semAcento(txt)});
+    });
+  });
+}
+function buscar(q){
+  const ul=$("#res"),t=semAcento(q.trim());
+  if(t.length<2){ul.innerHTML='<li class="busca-vazio">Digite pelo menos 2 letras.</li>';return}
+  if(!indice) montarIndice();
+  const achados=[];const vistos=new Set();
+  const lv=capAtual().livro;
+  for(const r of indice){
+    if(r.c.livro!==lv)continue;
+    const i=r.norm.indexOf(t);if(i<0)continue;
+    const chave=r.c.id+"|"+(r.s?r.s.id:"")+"|"+r.txt.slice(0,40);if(vistos.has(chave))continue;vistos.add(chave);
+    const ini=Math.max(0,i-50),fim=Math.min(r.txt.length,i+t.length+70);
+    const tre=(ini?"…":"")+esc(r.txt.slice(ini,i))+"<mark>"+esc(r.txt.slice(i,i+t.length))+"</mark>"+esc(r.txt.slice(i+t.length,fim))+(fim<r.txt.length?"…":"");
+    achados.push(`<li><a href="#${esc(r.c.id)}${r.s?"/"+r.s.id:""}"><div class="onde">${esc(rotulo(r.c))} · ${esc(r.c.meta.titulo)}${r.s?" › "+esc(r.s.title):""}</div><div class="tre">${tre}</div></a></li>`);
+    if(achados.length>=40)break;
+  }
+  ul.innerHTML=achados.length?achados.join(""):'<li class="busca-vazio">Nada encontrado.</li>';
+}
+function abrirBusca(){$("#busca").hidden=false;$("#q").focus();$("#q").select();buscar($("#q").value)}
+function fecharBusca(){$("#busca").hidden=true;$("#btnBusca").focus()}
+$("#btnBusca").addEventListener("click",abrirBusca);
+$("#q").addEventListener("input",e=>buscar(e.target.value));
+$("#busca").addEventListener("click",e=>{if(e.target.id==="busca")fecharBusca();if(e.target.closest("#res a"))$("#busca").hidden=true});
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter"){const a=$("#res a");if(a){a.click()}}});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){if(!$("#ankiDlg").hidden){$("#ankiDlg").hidden=true;return}if(!$("#busca").hidden)fecharBusca();else app.classList.remove("menu-aberto")}
+  if(e.key==="/"&&$("#busca").hidden&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();abrirBusca()}
+});
+
+/* rotas */
+let ultimoCap=null;
+window.addEventListener("hashchange",()=>{
+  const c=capAtual();
+  if(c!==ultimoCap){ultimoCap=c;mostrar();return}
+  const alvo=location.hash.split("/")[1];
+  if(alvo&&document.getElementById(alvo)) document.getElementById(alvo).scrollIntoView({behavior:suave(),block:"start"});
+  else if(!alvo) reader.scrollTo({top:0,behavior:suave()});
+});
+ultimoCap=capAtual();
+mostrar();
+if(lerSync())sincronizar();
+</script>
+</body>
+</html>
